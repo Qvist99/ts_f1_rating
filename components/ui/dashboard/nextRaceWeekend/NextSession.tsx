@@ -17,26 +17,26 @@ export default function NextSession({ sessions }: { sessions: RaceSession[] }) {
 
     return (
         <div className="w-full border-r border-card-border -mx-4 px-4 -my-2 py-2">
-            <div className="flex justify-between bg-[#26151A] -mx-4 px-4 -my-2 border-b-2 border-[#411B1C] py-2 min-h-15">
-                <div className="flex flex-col justify-center">
+            <div className="flex justify-between bg-primary/7 -mx-4 px-4 -my-2 border-b-2  py-2 min-h-15">
+                <div className="flex flex-col justify-center ">
                     {isWeekendOver ? (
-                        <p className="text-text-muted font-bold text-xs">WEEKEND FINISHED</p>
+                        <p className="text-muted-foreground font-bold text-xs">WEEKEND FINISHED</p>
                     ) : isLive ? (
                         <>
-                            <p className="text-text-muted font-bold text-xs">NOW LIVE</p>
-                            <p className="text-[#ED6464] text-lg font-bold leading-none">{nextSession.session_name.toUpperCase()}</p>
+                            <p className="text-muted-foreground text-xs">NOW LIVE</p>
+                            <p className="text-primary text-lg font-bold leading-none">{nextSession.session_name.toUpperCase()}</p>
                         </>
                     ) : (
                         <>
-                            <p className="text-text-muted font-bold text-xs">NEXT UP - {nextSession.session_name.toUpperCase()}</p>
-                            <p className="text-[#ED6464] text-lg font-bold leading-none">{sessionDateAndTime}</p>
+                            <p className="text-muted-foreground text-xs">NEXT UP - {nextSession.session_name.toUpperCase()}</p>
+                            <p className="text-primary text-xl font-bold leading-none">{sessionDateAndTime}</p>
                         </>
                     )}
                 </div>
 
                 {!isWeekendOver && (
                     isLive ? (
-                        <span className="self-center text-xs font-bold px-2 py-0.5 rounded bg-[#511D1F] border border-[#8E2826] text-[#ED6464]">
+                        <span className="self-center font-condensed text-sm text-accent py-0.5 font-bold bg-primary border rounded px-2">
                             LIVE
                         </span>
                     ) : (
@@ -94,19 +94,18 @@ function SessionTimes({ sessions, currentTime, nextSessionId }: { sessions: Race
                     const isFinished = new Date(session.date_end) < currentTime;
 
                     return (
-                        <div key={session.session_key} className="flex justify-between items-center px-2 py-1 rounded bg-card-bg border border-card-border font-condensed" style={isFinished ? { opacity: 0.5 } : isLive || isNextSession ? { backgroundColor: "#26151A", borderColor: "#5C1E20" } : {}}>
+                        <div key={session.session_key} className="flex justify-between items-center px-2 py-1 rounded bg-background border border-card-border font-condensed" style={isFinished ? { opacity: 0.5 } : isLive || isNextSession ? { borderColor: "#19f58c" } : {}}>
                             <div className="flex gap-2 items-center">
-                                <div className="h-2 w-2 rounded" style={{ backgroundColor: dotColor(session) }}></div>
                                 <p className="font-bold">{session.session_name.toUpperCase()}</p>
                             </div>
 
                             <div className="">
                                 {isLive ? (
-                                    <p className="text-sm text-[#FF6B6B] py-0.5 font-bold bg-[#511D1F] border border-[#8E2826] rounded px-2">LIVE</p>
+                                    <p className="text-sm text-accent py-0.5 font-bold bg-primary border rounded px-2">LIVE</p>
                                 ) : isNextSession ? (
-                                    <p className="text-sm text-[#ED6464] py-0.5 font-bold bg-[#511D1F] border border-[#8E2826] rounded px-2">NEXT</p>
+                                    <p className="text-sm text-accent py-0.5 bg-primary border rounded px-2">NEXT</p>
                                 ) : (
-                                    <p className="font-sans text-sm text-text-muted font font-bold tabular-nums">{sessionDate}: {sessionStartTime} - {sessionEndTime}</p>
+                                    <p className="font-sans text-sm text-muted-foreground font font-bold tabular-nums">{sessionDate}: {sessionStartTime} - {sessionEndTime}</p>
                                 )
                                 }
                             </div>

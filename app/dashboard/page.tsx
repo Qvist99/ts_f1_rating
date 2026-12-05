@@ -1,4 +1,4 @@
-import Card from '@/components/ui/Card'
+import Card from '@/components/ui/dashboard/Card'
 import UserDriverOpinionsServer from './_components/UserDriverOpinionsServer'
 import SeasonOverviewPanel from '@/components/ui/dashboard/SeasonOverview/SeasonOverviewPanel'
 import { DashboardNavbar } from '@/components/ui/dashboard/DashboardNavbar'

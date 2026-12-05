@@ -1,7 +1,6 @@
 import Image from "next/image";
 import NextSession from "./NextSession";
 import WeatherAtTrack from "./WeatherAtTrack";
-import { Star } from "lucide-react";
 import Link from "next/link";
 import GuestRateDriversButton from "./GuestRateDriversButton";
 import { Races } from "@/lib/types"
@@ -40,8 +39,8 @@ export default async function NextRaceWeekend({ user, raceData }: NextRaceWeeken
                     </div>
 
                     <div>
-                        <h2 className="text-xl text-text-primary font-bold leading-none mb-0 font-condensed">{raceData.race_name}</h2>
-                        <p className="text-sm text-text-muted font-bold">{raceData.circuit_name} - Round {raceData.round}</p>
+                        <h2 className="text-2xl text-text-primary leading-7 mb-0 font-condensed">{raceData.race_name}</h2>
+                        <p className="text-xs text-muted-foreground">{raceData.circuit_name} - Round {raceData.round}</p>
                     </div>
                 </div>
 
@@ -67,23 +66,21 @@ export default async function NextRaceWeekend({ user, raceData }: NextRaceWeeken
             </div>
 
             <div className="flex justify-between items-center mt-4 h-full w-full">
-                <p className="text-text-muted font-bold">{dateDisplay}</p>
+                <p className="text-muted-foreground text-sm">{dateDisplay}</p>
 
                 {raceSessionStarted ? (
                     user ? (
                         <Link
                             href={`dashboard/rate/${raceData.id}`}
-                            className="flex gap-2 items-center px-4 py-2 border border-gray-600 hover:border-gray-400 rounded-md text-sm transition-colors font-condensed font-bold"
+                            className="flex gap-2 items-center px-4 py-2 border hover:border-primary text-sm transition-colors rounded"
                         >
-                            <Star size={16} />
                             Rate Drivers
                         </Link>
                     ) : (
                         <GuestRateDriversButton />
                     )
                 ) : (
-                    <span title="Will be made available when the main race starts" className="flex gap-2 items-center px-4 py-2 bg-gray-700 text-gray-500 rounded-md cursor-not-allowed font-condensed font-bold">
-                        <Star size={16} />
+                    <span title="Will be made available when the main race starts" className="flex gap-2 items-center px-4 py-2 bg-accent text-muted-foreground rounded cursor-not-allowed border text-sm">
                         Rate Drivers
                     </span>
                 )}
