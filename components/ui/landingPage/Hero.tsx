@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Tabs from "@/components/ui/Tabs"
+import Tabs from "@/components/ui/dashboard/Tabs"
 import { Races, Drivers, DriverStandingFromApi, ConstructorStandingFromApi } from "@/lib/types"
 import { getLatestRace } from "@/lib/races/getLatestRace"
 import StandingsList from '../dashboard/SeasonOverview/StandingsList'
