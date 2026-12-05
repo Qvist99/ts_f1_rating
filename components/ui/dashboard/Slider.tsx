@@ -1,11 +1,10 @@
 "use client"
 import { useState, useEffect } from "react"
-import Link from "next/link"
 
-export default function Slider({ pages, autoRotateMs, action }: {
+export default function Slider({ pages, autoRotateMs }: {
     pages: React.ReactNode[]
     autoRotateMs?: number
-    action?: { label: string, onClick: () => void } | { label: string, href: string } | { node: React.ReactNode }
+
 }) {
     const [current, setCurrent] = useState(0)
 
@@ -33,16 +32,7 @@ export default function Slider({ pages, autoRotateMs, action }: {
                     ))}
                 </div>
 
-                {action && (
-                    <div className="absolute right-0 -bottom-1.5">
-                        {"node" in action
-                            ? action.node
-                            : "href" in action
-                                ? <Link href={action.href} className="text-xs text-gray-400 hover:text-text-primary transition-colors">{action.label}</Link>
-                                : <button onClick={action.onClick} className="text-xs text-gray-400 hover:text-text-primary transition-colors">{action.label}</button>
-                        }
-                    </div>
-                )}
+
             </div>
         </div>
     )

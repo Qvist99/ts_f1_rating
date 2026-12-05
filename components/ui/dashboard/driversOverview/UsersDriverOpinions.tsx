@@ -1,4 +1,4 @@
-import Slider from "@/components/ui/Slider";
+import Slider from "@/components/ui/dashboard/Slider";
 import DriverCard from "./DriverCard";
 import FanCommentsCard from "./FanCommentsCard";
 import type { DriverWithCommentsAndStats } from "@/lib/types";

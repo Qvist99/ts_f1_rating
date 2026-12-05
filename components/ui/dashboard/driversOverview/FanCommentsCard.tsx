@@ -1,6 +1,5 @@
-import Slider from "@/components/ui/Slider"
+import Slider from "@/components/ui/dashboard/Slider"
 import { DriverWithCommentsAndStats } from "@/lib/types"
-import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { shuffleArray } from "@/lib/utils";
 
 
@@ -36,9 +35,9 @@ export default function FanCommentsCard({ driver }: FanCommentsCardProps) {
 
 
     return (
-        <div className="py-2 px-4 flex flex-col h-full gap-2">
+        <div className="py-4 px-4 flex flex-col h-full gap-2">
             <div>
-                <p className="text-text-muted font-bold text-lg">Fan Comments</p>
+                <p className="text-xl font-condensed">Fan Comments</p>
             </div>
 
             <div className="h-full">
@@ -49,7 +48,7 @@ export default function FanCommentsCard({ driver }: FanCommentsCardProps) {
                                 <Comment key={idx} comment={c.comment.text} type={c.type} />
                             ))}
                         </div>
-                    ))} action={{ label: "Have Your Say", href: `/dashboard/user-comments` }}
+                    ))}
                 />
             </div>
         </div>
@@ -59,26 +58,27 @@ export default function FanCommentsCard({ driver }: FanCommentsCardProps) {
 
 
 function Comment({ comment, type }: { comment: string; type: "positive" | "negative" }) {
-    const bgHex = type === "positive" ? "#192825" : "#271F25";
-    const leftBorderHex = type === "positive" ? "#3FB950" : "#F85149";
-    const labelHex = type === "positive" ? "#38B950" : "#D62F25";
+    const alternateHex = type === "positive" ? "#19f58c" : "#ff4d5e";
 
     return (
-        <div className="border-l-4 min-h-20 max-h-27 px-2 py-1" style={{ borderColor: leftBorderHex, backgroundColor: bgHex }} >
-            <div className="flex gap-2 items-center font-condensed font-bold" style={{ color: labelHex }}>
-                {type === "positive" ?
-                    <>
-                        <ThumbsUp color={labelHex} size={16} />
-                        <p>Positive</p>
-                    </>
-                    :
-                    <>
-                        <ThumbsDown color={labelHex} size={16} />
-                        <p>Negative</p>
-                    </>
-                }
+        <div className="flex flex-col justify-between border-l-4 min-h-20 max-h-27 px-2 py-1 bg-accent" style={{ borderColor: alternateHex }} >
+            <div>
+
+                <div className="flex gap-2 items-center text-xs" style={{ color: alternateHex }}>
+                    {type === "positive" ?
+                        <>
+                            <p>Positive</p>
+                        </>
+                        :
+                        <>
+                            <p>Negative</p>
+                        </>
+                    }
+                </div>
+                <p className="text-xs text-text-primary font-medium">{comment}</p>
             </div>
-            <p className="text-sm text-text-primary font-medium ml-2">"{comment}"</p>
+            {/* Placeholder until we have rewritten the comment functionality */}
+            <p className="text-xs text-muted-foreground">user - Las Vegas 2026</p>
         </div>
     )
 }
