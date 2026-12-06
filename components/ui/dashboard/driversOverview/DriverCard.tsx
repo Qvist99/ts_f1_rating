@@ -125,7 +125,7 @@ function BestRace({ raceName, rating, round, date }: { raceName: string, rating:
             <div className="flex flex-col">
                 <p className="text-xs text-muted-foreground ">Best Race</p>
                 <p className="font-condensed font-bold text-text-primary text-xl leading-none">{raceName}</p>
-                <p className="text-xs text-muted-foreground leading-none">Round {round} - {month} {year}</p>
+                <p className="text-xs text-muted-foreground leading-5">Round {round} - {month} {year}</p>
             </div>
 
             <div className="flex flex-col font-condensed font-bold tabular-nums">
