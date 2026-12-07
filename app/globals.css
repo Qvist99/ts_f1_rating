@@ -52,6 +52,10 @@
     --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
     --font-condensed: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
 
+    --color-positive: var(--positive);
+    --color-warning: var(--warning);
+    --color-raised: var(--raised);
+
 }
 
 :root {

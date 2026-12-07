@@ -11,18 +11,18 @@ export default async function Navbar({ children }: NavbarProps) {
     const currentYear = new Date().getFullYear()
 
     return (
-        <div className="flex items-center justify-between h-14 bg-card-bg -mx-36 px-36 border-b-2 border-card-border gap-4">
+        <div className="flex items-center justify-between h-14 bg-card -mx-36 px-36 border-b gap-4">
             <div className="flex items-center gap-2 h-full">
-                <Link href="/dashboard" className="text-text-muted px-2 rounded hover:text-text-primary">
+                <Link href="/dashboard" className="flex items-center text-sm text-muted-foreground px-2 rounded hover:text-primary">
                     <ChevronLeft className="w-4 h-4 inline-block mr-1" />
                     Back
                 </Link>
                 <Seperator />
-                <p className="font-condensed text-xl">Fan Comments</p>
+                <p className="font-condensed text-2xl">Fan Comments</p>
             </div>
 
             <div className="flex gap-4 items-center">
-                <div className="flex items-center px-3 py-1 text-[#7a7870] bg-[#202028] rounded font-condensed text-sm h-fit">
+                <div className="flex items-center px-3 py-1 text-muted-foreground bg-accent rounded font-condensed text-sm h-fit">
                     <span>
                         {currentYear} SEASON
                     </span>
@@ -41,6 +41,6 @@ export default async function Navbar({ children }: NavbarProps) {
 
 function Seperator() {
     return (
-        <div className="h-[50%] w-0.5 bg-card-border" />
+        <div className="h-[80%] w-px bg-border" />
     )
 }

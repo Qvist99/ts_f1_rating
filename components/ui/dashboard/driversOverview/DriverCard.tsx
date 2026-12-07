@@ -1,4 +1,5 @@
 import { DriverWithCommentsAndStats } from "@/lib/types"
+import { DriverInitials } from "@/components/ui/DriverInitials"
 
 interface DriverCardProps {
     driver: DriverWithCommentsAndStats & {
@@ -19,11 +20,7 @@ export default function DriverCard({ driver }: DriverCardProps) {
     return (
         <div className="py-4 px-4">
             <div className="flex gap-2 items-center">
-                <div className="rounded-full overflow-hidden border-2 bg-accent" style={{ borderColor: `#${driver.team_color}` }}>
-                    <div className="w-16 h-16 flex items-center justify-center font-bold text-xl">
-                        {driverInitials}
-                    </div>
-                </div>
+                <DriverInitials driverInitials={driverInitials} teamColor={driver.team_color} className="w-16 h-16" />
                 <div className="flex flex-col">
                     <h2 className="text-lg text-text-primary font-bold font-condensed">{driver.first_name} {driver.last_name}</h2>
                     <p className="text-sm text-muted-foreground font-bold leading-none">{driver.team_name}</p>
