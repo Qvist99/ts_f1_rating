@@ -32,7 +32,7 @@ export default function DriverGrid({ drivers, race }: { drivers: DriverWithRatin
         <div className="flex flex-col h-screen ">
             <DriverGridHeader search={search} onSearch={setSearch} />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4 overflow-y-auto flex-1 p-2 pb-50 content-start
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-2 overflow-y-auto flex-1 p-2 pb-50 content-start
         [&::-webkit-scrollbar]:w-1
         [&::-webkit-scrollbar-track]:bg-transparent
         [&::-webkit-scrollbar-thumb]:bg-card-border
@@ -54,26 +54,26 @@ function DriverGridHeader({ search, onSearch }: { search: string, onSearch: (val
     const percentage = (ratedDriverCount / 22) * 100
 
     return (
-        <div className="flex justify-between items-center py-2 border-b border-card-border -mx-36 px-36">
+        <div className="flex justify-between items-center py-2 -mx-36 px-38 mt-2">
             <div>
                 <input
                     type="text"
                     placeholder="Search for driver..."
                     value={search}
                     onChange={e => onSearch(e.target.value)}
-                    className="bg-card-bg border-2 border-card-border rounded px-3 py-1.5 text-sm flex-1 outline-none"
+                    className="bg-card border rounded px-3 py-2 text-sm flex-1 outline-none"
                 />
             </div>
 
             <div className="flex items-center gap-4">
-                <div className="w-32 h-1 bg-[#3E4248] rounded overflow-hidden mt-1">
+                <div className="w-32 h-1.5 bg-border rounded overflow-hidden">
                     <div
-                        className="h-full rounded bg-[#e10600] transition-all duration-300"
+                        className="h-full rounded bg-primary transition-all duration-300"
                         style={{ width: `${percentage}%` }}
                     />
                 </div>
-                <p className="font-condensed text-text-muted tabular-nums">
-                    {ratedDriverCount} <span className="text-text-muted">of 22 drivers rated</span>
+                <p className="text-muted-foreground text-sm tabular-nums">
+                    {ratedDriverCount} <span>of 22 drivers rated</span>
                 </p>
             </div>
         </div>
