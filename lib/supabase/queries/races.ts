@@ -15,7 +15,7 @@ export async function getNextRace() {
         .gt("date_end", twoDaysAgo.toISOString())
         .order("date_start", { ascending: true })
         .limit(1)
-        .single();
+        .maybeSingle();
 }
 
 export async function getRacesBySeason(startOfYear: string, endOfYear: string) {

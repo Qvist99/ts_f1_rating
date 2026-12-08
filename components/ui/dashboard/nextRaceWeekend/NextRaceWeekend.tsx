@@ -5,13 +5,20 @@ import Link from "next/link";
 import GuestRateDriversButton from "./GuestRateDriversButton";
 import { Races } from "@/lib/types"
 import type { User } from "@supabase/supabase-js"
+import { ArrowRight } from "lucide-react"
 
 interface NextRaceWeekendProps {
     user: User | null;
-    raceData: Races;
+    raceData: Races | null;
 }
 
 export default async function NextRaceWeekend({ user, raceData }: NextRaceWeekendProps) {
+
+    //If raceData is null we have reached end of season
+    if (!raceData) {
+        // Hard code 2026 for now. Will return to this before end of 2027 to add more statistics to this component
+        return <EndOfSeason season={2026} />;
+    }
 
     const sessions = raceData.sessions || [];
 
@@ -88,4 +95,32 @@ export default async function NextRaceWeekend({ user, raceData }: NextRaceWeeken
 
         </div>
     )
+}
+
+
+function EndOfSeason({ season }: { season: number }) {
+    return (
+        /* Hard coded height for now until we implement dynamic sizing */
+        <div className="flex h-96.5 flex-col items-center justify-center gap-4 text-center">
+            <div className="space-y-2">
+                <h2 className="font-condensed text-5xl font-bold leading-none text-foreground">
+                    That's a wrap on {season}
+                </h2>
+                <p className="mx-auto max-w-[36ch] text-sm text-muted-foreground">
+                    Thank you for sharing your opinions this season. We look forward to seeing
+                    you back next season.
+                </p>
+            </div>
+
+            <Link
+                href="/dashboard/user-comments"
+                className="inline-flex min-h-11 items-center gap-2 text-sm text-primary hover:underline"
+            >
+                Browse driver ratings
+                <ArrowRight size={16} />
+            </Link>
+        </div>
+    )
+
+
 }
