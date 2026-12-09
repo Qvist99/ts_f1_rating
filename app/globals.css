@@ -111,3 +111,16 @@
     @apply font-sans;
     }
 }
+
+
+
+@keyframes track-draw { from { stroke-dashoffset: 100 } to { stroke-dashoffset: 0 } }
+
+.track-draw {
+  stroke-dasharray: 100;
+  animation: track-draw 6s ease-out 0.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-draw { animation: none; stroke-dasharray: none; }
+}
