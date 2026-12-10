@@ -26,8 +26,7 @@ export default function Tabs({ tabs, defaultTab, paddingBottom = true }: TabsPro
                     <button
                         key={tab.id}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`px-2 py-4 border-b-2 cursor-pointer ${activeTab === tab.id ? "border-[#E10600]" : "border-transparent hover:border-card-border"}`}
-
+                        className={`text-sm px-2 py-4 border-b-2 cursor-pointer ${activeTab === tab.id ? "border-primary" : "border-transparent hover:border-muted-foreground text-muted-foreground"}`}
                     >
                         {tab.label}
                     </button>

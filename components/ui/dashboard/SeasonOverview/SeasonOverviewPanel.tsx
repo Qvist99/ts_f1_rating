@@ -1,4 +1,4 @@
-import Tabs from "../../Tabs";
+import Tabs from "@/components/ui/dashboard/Tabs";
 import DriverStandings from "./DriverStandings";
 import ConstructorStandings from "./ConstructorStandings";
 import DriverRatings from "./DriverRatings";

@@ -14,17 +14,17 @@ function HeaderSkeleton() {
     return (
         <div className="flex flex-col border-b border-card-border -mx-36 px-36">
             <TopBarSkeleton />
-            <BottomBarSkeleton />
+            {/*  <BottomBarSkeleton /> */}
         </div>
     )
 }
 
 function TopBarSkeleton() {
     return (
-        <div className="h-14 flex justify-between items-center border-b-2 border-card-border -mx-36 px-36 bg-card-bg">
+        <div className="h-14 flex justify-between items-center -mx-36 px-36 bg-card">
             <div className="flex gap-4 items-center">
-                <Link href="/dashboard" className="text-text-muted border-2 border-card-border px-2 rounded hover:bg-card-border">Back</Link>
-                <p className="font-condensed">Rate Drivers</p>
+                <Link href="/dashboard" className="text-muted-foreground border px-2 py-1 rounded hover:bg-muted">Back</Link>
+                <h2 className="font-condensed text-xl">Rate Drivers</h2>
             </div>
 
             <div className="flex gap-4 items-center">
@@ -35,6 +35,7 @@ function TopBarSkeleton() {
     )
 }
 
+/* Keep for now might be used again later */
 function BottomBarSkeleton() {
     return (
         <div className="flex items-center justify-between py-2">
@@ -80,13 +81,13 @@ function DriverGridSkeleton() {
 
 function DriverGridHeaderSkeleton() {
     return (
-        <div className="flex justify-between items-center py-2 border-b border-card-border -mx-36 px-36">
+        <div className="flex justify-between items-center py-2 -mx-36 px-38 mt-2">
             <div>
                 <input
                     type="text"
                     placeholder="Search for driver..."
                     disabled
-                    className="bg-card-bg border-2 border-card-border rounded px-3 py-1.5 text-sm flex-1 outline-none disabled:opacity-60"
+                    className="bg-card border rounded px-3 py-2 text-sm flex-1 outline-none"
                 />
             </div>
 
@@ -102,7 +103,7 @@ function DriverGridHeaderSkeleton() {
 
 function DriverGridFooterSkeleton() {
     return (
-        <div className="fixed bottom-0 w-full -mx-36 px-36 py-4 flex items-center gap-6 border-t border-card-border bg-card-bg">
+        <div className="fixed bottom-0 w-full -mx-36 px-36 py-4 flex items-center gap-6 border-t bg-card">
             <div className="flex flex-col gap-0.5 min-w-32 shrink-0">
                 <span className="text-[10px] text-[#3E4248] uppercase tracking-wider font-condensed">Rate the race</span>
                 <Skeleton className="h-4 w-20" /> {/* country_name */}
@@ -120,7 +121,7 @@ function DriverGridFooterSkeleton() {
 
 function DriverGridCardSkeleton() {
     return (
-        <div className="p-5 flex flex-col gap-4 bg-card-bg border-l-2 border-l-transparent outline outline-card-border">
+        <div className="p-5 flex flex-col gap-4 bg-card border-l-2 border-l-transparent outline outline-border">
             {/* Driver info */}
             <div className="flex justify-between items-start">
                 <div className="flex flex-col gap-1.5">
@@ -149,7 +150,7 @@ function RatingButtonsSkeleton({ type }: { type: "driver" | "race" }) {
             {Array.from({ length: 10 }, (_, i) => i + 1).map(n => (
                 <div
                     key={n}
-                    className="py-2 rounded text-[13px] font-medium text-center bg-[#181c28] border border-card-border text-[#3E4248]"
+                    className="py-2 rounded text-sm font-medium text-center bg-background border text-muted-foreground"
                 >
                     {n}
                 </div>
@@ -161,7 +162,7 @@ function RatingButtonsSkeleton({ type }: { type: "driver" | "race" }) {
         return (
             <div className="flex flex-col gap-2">
                 <div className="flex justify-between items-end">
-                    <span className="text-xs text-[#3E4248]">Your rating</span>
+                    <span className="text-xs text-muted-foreground">Your rating</span>
                     {ratingDisplay}
                 </div>
                 {buttonGrid}

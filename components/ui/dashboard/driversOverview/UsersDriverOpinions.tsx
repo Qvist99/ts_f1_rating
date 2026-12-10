@@ -1,4 +1,4 @@
-import Slider from "@/components/ui/Slider";
+import Slider from "@/components/ui/dashboard/Slider";
 import DriverCard from "./DriverCard";
 import FanCommentsCard from "./FanCommentsCard";
 import type { DriverWithCommentsAndStats } from "@/lib/types";
@@ -17,7 +17,7 @@ export default async function UsersDriverOpinions({ driversWithStatsAndRace }: U
     return (
         <Slider
             pages={driversWithStatsAndRace.map(driver => (
-                <div className="h-full flex gap-2">
+                <div className="h-full flex gap-2 bg-card">
                     <div className="bg-card-bg border-2 border-card-border h-full w-[50%] rounded ">
                         <DriverCard driver={driver} />
                     </div>

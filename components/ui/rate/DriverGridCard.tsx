@@ -14,7 +14,7 @@ export default function DriverGridCard({ driver, race, }: { driver: DriverWithRa
 
 
     const outlineClass = {
-        idle: localRating ? 'border-l-2 border-l-green-500 outline outline-card-border' : 'border-l-2 border-l-transparent outline outline-card-border',
+        idle: localRating ? 'border-l-2 border-l-green-500 outline outline-border' : 'border-l-2 border-l-transparent outline outline-border',
         updating: 'border-l-2 border-l-transparent outline outline-amber-500/40 bg-amber-500/5',
         saving: 'border-l-2 border-l-transparent outline outline-amber-500/40 bg-amber-500/5',
         saved: 'border-l-2 border-l-transparent outline outline-green-500/30 bg-green-500/5',
@@ -23,19 +23,21 @@ export default function DriverGridCard({ driver, race, }: { driver: DriverWithRa
 
 
     return (
-        <div className={`p-5 flex flex-col gap-4 bg-card-bg transition-colors duration-200 ${outlineClass}`}>
+        <div className={`p-5 flex flex-col gap-4 bg-card transition-colors duration-200 ${outlineClass}`}>
 
             {/* Driver info */}
             <div className="flex justify-between items-start">
                 <div className="flex flex-col gap-1">
-                    <span className="text-[17px] font-medium text-text-primary">{driver.first_name} {driver.last_name}</span>
-                    <span className="text-xs text-[#3E4248]">{driver.team_name}</span>
+                    <span className="text-xl font-condensed">{driver.first_name} {driver.last_name}</span>
+                    <span className="text-xs text-muted-foreground">{driver.team_name}</span>
                 </div>
                 <div className="w-0.75 min-h-13 rounded" style={{ background: `#${driver.team_color}` }} />
             </div>
 
             {/* Rating */}
             <RatingButtons value={localRating} onChange={handleRate} type="driver" />
+
+            {/* New comment creation will go here later */}
         </div>
     )
 }

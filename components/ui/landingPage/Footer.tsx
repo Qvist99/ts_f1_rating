@@ -1,11 +1,10 @@
 import Link from 'next/link'
 import { Link as LinkIcon } from 'lucide-react'
+
+
 export default function Footer({ currYear }: { currYear: number }) {
-
-
-
     return (
-        <footer className="border-t border-card-border py-7 flex items-center justify-between flex-wrap gap-4 -mx-10 px-10">
+        <footer className="border-t border-card-border py-7 flex items-center justify-between flex-wrap gap-4 -mx-60 px-60">
             <div className="flex flex-col gap-1.5">
                 <div className="text-[0.78rem] text-[#555]">© {currYear} F1 Ratings. Not affiliated with Formula 1 or FOM.</div>
                 <div className="flex items-center gap-1.5 text-[0.75rem] text-[#555]">

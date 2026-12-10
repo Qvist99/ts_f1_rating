@@ -2,12 +2,11 @@
 import { useState, useEffect, useRef, useCallback } from "react"
 import { createClient } from "@/lib/supabase/client";
 import CommentsModal from "./CommentsModal"
-import { ArrowUp, ArrowDown, Star, ChevronDown, ChevronUp, Plus } from "lucide-react";
+import { ArrowUp, ArrowDown, Star, ChevronDown, ChevronUp } from "lucide-react";
 import { Comment, DriverWithStats } from "@/lib/types";
-import { useLoginModal } from "@/lib/stores/useLoginModal";
 import { UserProfile } from "@/lib/types";
 import CommentColumnsSkeleton from "./CommentColumnsSkeleton"
-import DriverHeadshotImage from "@/components/ui/DriverHeadshotImage"
+import { DriverInitials } from "@/components/ui/DriverInitials"
 
 interface DriverCardProps {
     driver: DriverWithStats;
@@ -17,25 +16,14 @@ interface DriverCardProps {
 }
 
 const ratingColor = (r: number | null) => {
-    if (!r) return "text-[#3a3835]"
-    if (r >= 7.5) return "text-[#22c069]"
-    if (r >= 6) return "text-[#f5a130]"
-    return "text-[#e84040]"
-}
-
-const formatTime = (dateStr: string) => {
-    const diff = Date.now() - new Date(dateStr).getTime()
-    const m = Math.floor(diff / 60000)
-    const h = Math.floor(diff / 3600000)
-    const d = Math.floor(diff / 86400000)
-    if (m < 60) return `${m}m ago`
-    if (h < 24) return `${h}h ago`
-    return `${d}d ago`
+    if (!r) return "text-muted-foreground"
+    if (r >= 7.5) return "text-primary"
+    if (r >= 5) return "text-warning"
+    return "text-destructive"
 }
 
 
 export default function DriverCard({ driver, isExpanded, onToggle, user }: DriverCardProps) {
-    const { open } = useLoginModal()
     const [modalOpen, setModalOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const [comments, setComments] = useState<Comment[]>([]);
@@ -105,27 +93,17 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
         }
     }, [isExpanded, fetched, fetchComments]);
 
-    const handleOpenModal = () => {
-        if (!user) {
-            open("/dashboard/user-comments"); // Open the login/signup modal
-            return;
-        }
-
-        setModalOpen(true)
-        return;
-    }
-
     return (
-        <div className="flex flex-col border-b border-border ">
-            <div className="flex py-2.5 justify-between w-full items-center cursor-pointer h-21.25" onClick={onToggle} onMouseEnter={fetchComments} onFocus={fetchComments}>
+        <div className="flex flex-col border-b border-border">
+            <div className="flex py-2.5 justify-between w-full items-center cursor-pointer h-21.25 hover:text-primary" onClick={onToggle} onMouseEnter={fetchComments} onFocus={fetchComments}>
                 <div className="flex items-center gap-4">
-                    <DriverHeadshotImage headshotUrl={driver.headshot_url} alt={`${driver.first_name} ${driver.last_name}`} width={50} height={50} className="rounded-full border-2 border-card-border" />
+                    <DriverInitials driverInitials={`${driver.first_name[0]}${driver.last_name[0]}`} teamColor={driver.team_color} className="h-12.5 w-12.5" />
 
                     <div className="flex flex-col">
                         <p className="font-condensed text-xl mt-1">{driver.first_name} {driver.last_name}</p>
                         <div className="flex items-center gap-2">
                             <div className="h-2 w-2 rounded-full mt-0.5" style={{ backgroundColor: `#${driver.team_color}` }}></div>
-                            <p className="text-sm text-text-muted">{driver.team_name} · #{driver.driver_number}</p>
+                            <p className="text-xs text-muted-foreground">{driver.team_name} · #{driver.driver_number}</p>
                         </div>
                     </div>
                 </div>
@@ -144,7 +122,7 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
                         <AverageRating rating={stats.avg_rating_season} />
 
                         <span>
-                            {isExpanded ? <ChevronUp className="w-5 h-5 text-text-muted" /> : <ChevronDown className="w-5 h-5 text-text-muted" />}
+                            {isExpanded ? <ChevronUp className="w-5 h-5 text-muted-foreground" /> : <ChevronDown className="w-5 h-5 text-muted-foreground" />}
                         </span>
                     </div>
 
@@ -152,38 +130,20 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
             </div>
 
             {isExpanded && (
-                <div className="border border-card-border rounded my-3">
+                <div className="bg-card border rounded my-3">
                     <div className="topbar bg-card-bg p-4 flex items-center justify-between">
                         <div className="flex items-center gap-4">
-                            <DriverHeadshotImage headshotUrl={driver.headshot_url} alt={`${driver.first_name} ${driver.last_name}`} width={50} height={50} className="rounded-full border-2 border-card-border" />
-
-
-                            <div>
-                                <p className="font-condensed text-lg">{driver.first_name} {driver.last_name}</p>
-                                <p className="text-xs" style={{ color: `#${driver.team_color}` }}>{driver.team_name}</p>
+                            <div className="flex flex-col">
+                                <p className={`font-condensed text-3xl ${ratingColor(stats.avg_rating_season)}`}>{stats.avg_rating_season ? stats.avg_rating_season.toFixed(1) : "N/A"}</p>
+                                <p className="text-muted-foreground text-xs">AVG RATING</p>
                             </div>
-
-                            <div className="flex flex-col items-center">
-                                <p className={ratingColor(stats.avg_rating_season)}>{stats.avg_rating_season ? stats.avg_rating_season.toFixed(1) : "N/A"}</p>
-                                <p className="text-text-muted text-xs">AVG RATING</p>
-                            </div>
-                            <div className="flex flex-col items-center">
-                                <p className="">
+                            <div className="flex flex-col">
+                                <p className="font-condensed text-3xl">
                                     {totalCount}
                                 </p>
-                                <p className="text-text-muted text-xs">COMMENTS</p>
+                                <p className="text-muted-foreground text-xs">COMMENTS</p>
                             </div>
                         </div>
-
-                        <button className="flex gap-1 items-center border border-[#4e4c4c] rounded py-1.5 px-3 cursor-pointer hover:text-[#e8410a] hover:border-[#e8410a] transition-colors disabled:cursor-not-allowed disabled:text-[#7a7870] disabled:border-[#7a7870]"
-                            onClick={() => handleOpenModal()}
-                            disabled={loading}
-                        >
-                            <Plus className="w-4 h-4 mt-0.5" />
-                            <span className="text-sm font-condensed">
-                                Add your comments
-                            </span>
-                        </button>
                     </div>
 
 
@@ -195,13 +155,11 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
                                 type="positive"
                                 comments={[...myPosComments.map(c => ({ ...c, isYou: true })), ...posComments.map(c => ({ ...c, isYou: false }))]}
                                 count={posCount}
-                                onAddClick={() => handleOpenModal()}
                             />
                             <CommentColumn
                                 type="negative"
                                 comments={[...myNegComments.map(c => ({ ...c, isYou: true })), ...negComments.map(c => ({ ...c, isYou: false }))]}
                                 count={negCount}
-                                onAddClick={() => handleOpenModal()}
                             />
                         </div>
                     )}
@@ -220,51 +178,38 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
     )
 }
 
-function CommentColumn({ type, comments, count, onAddClick }: {
+function CommentColumn({ type, comments, count }: {
     type: "positive" | "negative"
     comments: (Comment & { isYou: boolean })[]
     count: number
-    onAddClick: () => void
 }) {
     const isPos = type === "positive"
     return (
-        <div className={`flex flex-col ${isPos ? "border-r border-white/6" : ""}`}>
-            <div className={`flex items-center gap-2 px-4 py-2.75 border-b border-white/6 text-[11px] font-semibold tracking-widest uppercase bg-[#111115] ${isPos ? "text-[#22c069]" : "text-[#e84040]"}`}>
+        <div className={`flex flex-col border-t ${isPos ? "border-r" : ""}`}>
+            <div className={`flex items-center gap-2 px-4 py-2.75 border-b  text-xs font-semibold tracking-widest uppercase  ${isPos ? "text-positive" : "text-destructive"}`}>
                 <div className="flex items-center gap-2">
-                    {isPos ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
                     {isPos ? "Positive" : "Negative"}
                 </div>
                 <span className="ml-auto text-sm opacity-70">{count}</span>
             </div>
             <div className="flex-1 overflow-y-auto max-h-80 [&::-webkit-scrollbar]:w-0.75 [&::-webkit-scrollbar-thumb]:bg-[#3a3835] [&::-webkit-scrollbar-thumb]:rounded-sm [&::-webkit-scrollbar-track]:bg-transparent">
                 {comments.length === 0 ? (
-                    <div className="p-8 text-xs text-[#3a3835] italic text-center">
-                        No {isPos ? "positive" : "negative"} comments yet.<br />Be the first!
+                    <div className="p-8 text-xs text-muted-foreground italic text-center">
+                        No {isPos ? "positive" : "negative"} comments yet.
                     </div>
                 ) : (
                     comments.map(c => (
-                        <div key={c.id} className={`relative px-4 py-2.5 border-b border-white/6 last:border-0 text-[13px] leading-relaxed ${c.isYou ? "bg-[#191314]" : ""}`}>
-                            <div
-                                className="absolute left-0 top-2.5 bottom-2.5 w-0.5 rounded-sm"
-                                style={{ background: isPos ? "#22c069" : "#e84040", opacity: c.isYou ? 1 : 0.5 }}
-                            />
+                        <div key={c.id} className={`relative px-4 py-2.5 border-b border-l-3 last:border-0 text-[13px] leading-relaxed ${isPos ? "border-l-positive" : "border-l-destructive"}`}>
                             <div className="mb-1.5">{c.text}</div>
-                            <div className="flex items-center gap-1.5 text-[11px] text-[#3a3835]">
-                                <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold border ${c.isYou ? "bg-[#421c12] text-[#e8410a] border-[#6f260e]" : "bg-[#202028] text-[#7a7870] border-white/10"}`}>
-                                    {c.isYou ? "ME" : `${c.user_id.slice(0, 2).toUpperCase()}`}
-                                </span>
-                                {c.isYou ? <span className="text-[#e8410a] font-semibold text-[11px]">You</span> : "Fan"}
-                                · {formatTime(c.updated_at)}
+                            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+
+                                {/* Placeholder for now until I changed how comments will work */}
+                                <span className="">Quatar GP · R23 -</span>
+                                {c.isYou ? <span className="text-primary bg-primary/10 px-2 py-0.5 font-semibold text-xs">You</span> : <span>John Doe</span>}
+
                             </div>
                         </div>
                     ))
-                )}
-                {comments.length === 0 && (
-                    <div className="px-4 py-5 text-xs text-[#3a3835] text-center border-t border-dashed border-white/6">
-                        <button onClick={onAddClick} className="bg-none border-none cursor-pointer text-[#e8410a] text-xs underline underline-offset-2 hover:text-[#ff6030] transition-colors">
-                            Add your take
-                        </button>
-                    </div>
                 )}
             </div>
         </div>
@@ -277,7 +222,7 @@ function CommentColumn({ type, comments, count, onAddClick }: {
 
 function CommentTag({ type, ammount }: { type: "positive" | "negative" | "myComments", ammount: number | null }) {
 
-    const color = type === "positive" ? "bg-[#22c069]/20 text-[#22c069] border border-[#22c069]" : type === "negative" ? "bg-[#e84040]/20 text-[#e84040] border border-[#e84040] " : "bg-[#21100c] text-[#e84040] border border-[#e84040]"
+    const color = type === "positive" ? "bg-positive/10 text-positive border border-positive" : type === "negative" ? "bg-destructive/10 text-destructive border border-destructive " : "bg-primary/10 text-primary border border-primary"
 
 
     return (
@@ -292,9 +237,9 @@ function CommentTag({ type, ammount }: { type: "positive" | "negative" | "myComm
 
 function AverageRating({ rating }: { rating: number | null }) {
     return (
-        <div className={`flex flex-col justify-center items-end gap-1 px-2 py-0.5 rounded font-condensed`}>
-            <p className={` text-2xl leading-none ${ratingColor(rating)}`}>{rating ? rating.toFixed(1) : "N/A"}</p>
-            <p className="text-text-muted leading-none">AVG RATING</p>
+        <div className={`flex flex-col justify-center items-end gap-1 px-2 py-0.5 rounded`}>
+            <p className={` text-3xl leading-none font-condensed ${ratingColor(rating)}`}>{rating ? rating.toFixed(1) : "N/A"}</p>
+            <p className="text-xs text-muted-foreground leading-none">Avg rating</p>
         </div>
     )
 }

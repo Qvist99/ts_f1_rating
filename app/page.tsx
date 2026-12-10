@@ -3,10 +3,9 @@ import Navbar from '@/components/ui/landingPage/Navbar'
 import Hero from '@/components/ui/landingPage/Hero'
 import FanOpinion from '@/components/ui/landingPage/FanOpinion'
 import Schedule from '@/components/ui/landingPage/Schedule'
+import DataShowcase from '@/components/ui/landingPage/DataShowcase'
 import Footer from '@/components/ui/landingPage/Footer'
 import { getRacesBySeason } from "@/lib/supabase/queries/races"
-import { getDriversBySeason } from "@/lib/supabase/queries/drivers"
-import { getDriverStandingsBySeason, getConstructorStandingsBySeason } from "@/lib/supabase/queries/standings"
 import { connection } from "next/server";
 
 async function LandingPage() {
@@ -17,27 +16,17 @@ async function LandingPage() {
   const endOfYear = new Date(currYear, 11, 31).toISOString()
 
 
-  const [
-    { data: drivers },
-    { data: races },
-    { data: driverStandings },
-    { data: constructorStandings },
-  ] = await Promise.all([
-    getDriversBySeason(currYear),
-    getRacesBySeason(startOfYear, endOfYear),
-    getDriverStandingsBySeason(currYear),
-    getConstructorStandingsBySeason(currYear),
-  ]);
-
+  const { data: races } = await getRacesBySeason(startOfYear, endOfYear);
 
   return (
     <main
-      className="-mx-36 px-10 min-h-screen max-h-screen overflow-y-scroll scroll-smooth"
+      className="-mx-36 px-60 min-h-screen max-h-screen overflow-y-scroll scroll-smooth"
     >
       <Navbar />
-      <Hero currYear={currYear} drivers={drivers} races={races} driverStandings={driverStandings} constructorStandings={constructorStandings} />
-      <Schedule races={races} />
+      <Hero races={races} />
       <FanOpinion races={races} />
+      <Schedule races={races} />
+      <DataShowcase />
       <Footer currYear={currYear} />
     </main>
   )

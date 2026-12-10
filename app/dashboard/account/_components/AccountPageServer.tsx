@@ -35,5 +35,5 @@ export default async function AccountPageServer() {
 
 
 function Separator() {
-    return <div className="w-full h-px bg-card-border my-6" />
+    return <div className="w-full h-px bg-border my-6" />
 }

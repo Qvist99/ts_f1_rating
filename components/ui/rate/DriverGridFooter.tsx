@@ -18,7 +18,7 @@ export default function DriverGridFooter({ race }: {
 
 
     const borderClass = {
-        idle: 'border-t border-[#282D33] bg-[#161B22]',
+        idle: 'border-t border-[#282D33] bg-card',
         updating: 'border-t border-amber-600 bg-[#1a1608]',
         saving: 'border-t border-amber-600 bg-[#1a1608]',
         saved: 'border-t border-green-700 bg-[#0f1a10]',
@@ -30,12 +30,11 @@ export default function DriverGridFooter({ race }: {
         <div className={`fixed bottom-0 w-full -mx-36 px-36 py-3 flex items-center gap-6 transition-colors duration-200 ${borderClass}`}>
             {/* Race info */}
             <div className="flex flex-col gap-0.5 min-w-32 shrink-0">
-                <span className="text-[10px] text-[#3E4248] uppercase tracking-wider font-condensed">Rate the race</span>
-                <span className="text-sm font-medium text-[#a1a1aa]">{race.country_name}</span>
-                <span className="text-[11px] text-[#3E4248]">Round {race.round}</span>
+                <span className="text-lg uppercase tracking-wider font-condensed leading-none">Rate the race</span>
+                <span className="text-xs text-muted-foreground">{race.country_name} - Round {race.round} </span>
             </div>
 
-            <div className="w-px h-8 bg-card-border shrink-0" />
+            <div className="w-px h-8 bg-border shrink-0" />
 
             {/* Rating */}
             <RatingButtons value={localRating} onChange={handleRate} type="race" />

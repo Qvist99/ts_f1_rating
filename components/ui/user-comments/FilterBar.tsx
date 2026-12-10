@@ -12,33 +12,27 @@ interface FilterBarProps {
 
 export default function FilterBar({ search, onSearch, sort, onSort }: FilterBarProps) {
     return (
-        <div className="flex items-center gap-12 mb-4 bg-card-bg -mx-36 px-36 h-14">
+        <div className="flex items-center gap-12 mb-4 bg-card -mx-36 px-36 h-14 border-b">
             <div>
                 <input
                     type="text"
                     placeholder="Search drivers..."
                     value={search}
                     onChange={e => onSearch(e.target.value)}
-                    className="bg-card-bg border-2 border-card-border rounded px-3 py-1.5 text-sm flex-1 outline-none"
+                    className="bg-background border rounded px-3 py-2 text-sm flex-1 outline-none"
                 />
             </div>
-            <div className="flex items-center gap-4 h-full">
+            <div className="flex items-center gap-2 h-full">
 
                 <Seperator />
-                <p className="text-text-muted font-condensed font-bold">Sort:</p>
+                <p className="text-muted-foreground text-sm">Sort</p>
                 <div className="flex gap-2">
-                    <button
-                        onClick={() => onSort("avg_rating")}
-                        className={`py-1 px-3 text-sm border-2 border-card-border rounded cursor-pointer  ${sort === "avg_rating" ? " text-text-primary bg-[#202028]" : "text-text-muted hover:text-text-primary"}`}
-                    >
+                    <SortButton sort={sort} onSort={onSort} value="avg_rating">
                         Avg Rating
-                    </button>
-                    <button
-                        onClick={() => onSort("most_discussed")}
-                        className={`py-1 px-3 text-sm border-2 border-card-border rounded cursor-pointer  ${sort === "most_discussed" ? " text-text-primary bg-[#202028]" : "text-text-muted hover:text-text-primary"}`}
-                    >
+                    </SortButton>
+                    <SortButton sort={sort} onSort={onSort} value="most_discussed">
                         Most Discussed
-                    </button>
+                    </SortButton>
                 </div>
             </div>
         </div>
@@ -49,6 +43,17 @@ export default function FilterBar({ search, onSearch, sort, onSort }: FilterBarP
 
 function Seperator() {
     return (
-        <div className="h-[50%] w-[2px] bg-card-border" />
+        <div className="h-[80%] w-px bg-border" />
+    )
+}
+
+function SortButton({ sort, onSort, value, children }: { sort: SortOption; onSort: (value: SortOption) => void; value: SortOption; children: React.ReactNode }) {
+    return (
+        <button
+            onClick={() => onSort(value)}
+            className={`py-1 px-3 text-sm border-2 border-card-border rounded cursor-pointer  ${sort === value ? " text-background bg-primary" : "text-muted-foreground hover:text-foreground"}`}
+        >
+            {children}
+        </button>
     )
 }

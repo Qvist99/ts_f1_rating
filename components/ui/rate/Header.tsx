@@ -10,7 +10,7 @@ export default function Header({ raceWithRatings }: { raceWithRatings: RaceWithR
     return (
         <div className="flex flex-col border-b border-card-border -mx-36 px-36">
             <TopBar raceWithRatings={raceWithRatings} />
-            <BottomBar sessions={sessions} />
+            {/*  <BottomBar sessions={sessions} /> */}
         </div>
     )
 }
@@ -26,16 +26,16 @@ function findLatestSession(sessions: RaceWithRatings["sessions"], now: Date) {
 
 function TopBar({ raceWithRatings }: { raceWithRatings: RaceWithRatings }) {
     return (
-        <div className="h-14 flex justify-between items-center border-b-2 border-card-border -mx-36 px-36 bg-card-bg">
+        <div className="h-14 flex justify-between items-center -mx-36 px-36 bg-card">
 
             <div className="flex gap-4 items-center">
-                <Link href="/dashboard" className="text-text-muted border-2 border-card-border px-2 rounded hover:bg-card-border">Back</Link>
-                <p className="font-condensed">Rate Drivers</p>
+                <Link href="/dashboard" className="text-muted-foreground border px-2 py-1 rounded hover:bg-muted">Back</Link>
+                <h2 className="font-condensed text-xl">Rate Drivers</h2>
             </div>
 
-            <div className="flex gap-4 items-center">
+            <div className="flex gap-4 items-baseline">
                 <SavingState />
-                <p className="font-condensed text-sm">
+                <p className="font-condensed">
                     {raceWithRatings.race_name} - Round {raceWithRatings.round}
                 </p>
 
@@ -45,6 +45,7 @@ function TopBar({ raceWithRatings }: { raceWithRatings: RaceWithRatings }) {
 }
 
 
+//Keep for now might do something with this in the future
 function BottomBar({ sessions }: { sessions: RaceWithRatings["sessions"] }) {
     const now = new Date()
 
