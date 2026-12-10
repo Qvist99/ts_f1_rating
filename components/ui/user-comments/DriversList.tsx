@@ -39,7 +39,7 @@ export default function DriversList({ drivers, user }: DriversListProps) {
     return (
         <div>
             <FilterBar search={search} onSearch={setSearch} sort={sort} onSort={setSort} />
-            <div className="overflow-scroll h-screen pb-40 px-gutter">
+            <div className="pb-8 px-gutter">
                 {filteredDrivers.map((driver, index) => (
                     <DriverCard
                         key={driver.id}
