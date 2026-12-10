@@ -32,7 +32,7 @@ export default async function NextRaceWeekend({ user, raceData }: NextRaceWeeken
 
     return (
         <div className="h-full flex flex-col">
-            <div className="flex justify-between mb-3">
+            <div className="flex justify-between mb-3 py-2 sm:py-0">
                 <div className="flex gap-4 items-center justify-center">
                     {/* Find svgs for the countries and map them instead as the images from the api are suboptimal */}
                     <div className="w-10 h-10 rounded-full overflow-hidden relative">
@@ -51,7 +51,7 @@ export default async function NextRaceWeekend({ user, raceData }: NextRaceWeeken
                     </div>
                 </div>
 
-                <div>
+                <div className="hidden sm:block">
                     <Image
                         src={raceData.circuit_image_url}
                         alt={raceData.circuit_name}
@@ -63,10 +63,11 @@ export default async function NextRaceWeekend({ user, raceData }: NextRaceWeeken
 
             </div>
 
-            <div className="flex justify-between gap-4 border-t border-b border-card-border -mx-4 px-4 -my-2 py-2">
+            <div className="flex flex-col md:flex-row justify-between gap-4 border-t border-b -mx-4 px-4 -my-2 py-2">
                 {/* Next session component - track weather box and Rate drivers button */}
                 <NextSession sessions={raceData.sessions} />
-                <div className="flex w-[30%]  rounded">
+
+                <div className="flex md:w-[40%] rounded">
                     <WeatherAtTrack sessions={raceData.sessions} />
                 </div>
 
@@ -100,8 +101,7 @@ export default async function NextRaceWeekend({ user, raceData }: NextRaceWeeken
 
 function EndOfSeason({ season }: { season: number }) {
     return (
-        /* Hard coded height for now until we implement dynamic sizing */
-        <div className="flex h-96.5 flex-col items-center justify-center gap-4 text-center">
+        <div className="flex h-120 md:h-92.5 flex-col items-center justify-center gap-4 text-center">
             <div className="space-y-2">
                 <h2 className="font-condensed text-5xl font-bold leading-none text-foreground">
                     That's a wrap on {season}

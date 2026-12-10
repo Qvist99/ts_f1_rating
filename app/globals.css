@@ -112,6 +112,7 @@
     }
 }
 
+/* App-wide default */
 @utility px-gutter {
   padding-inline: 1rem;
 
@@ -120,11 +121,34 @@
   }
 
   @media (min-width: 1280px) {
-    padding-inline: 9rem; 
+    padding-inline: 9rem;
   }
 }
 
+/* Dashboard: narrower at the breakpoints where the two columns get tight */
+@utility px-gutter-dashboard {
+  padding-inline: 1rem;
 
+  @media (min-width: 768px) {
+    padding-inline: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 1090px) {
+    padding-inline: 3rem;
+  }
+
+  @media (min-width: 1280px) {
+    padding-inline: 5rem;
+  }
+
+  @media (min-width: 1390px) {
+    padding-inline: 9rem;
+  }
+}
 @keyframes track-draw { from { stroke-dashoffset: 100 } to { stroke-dashoffset: 0 } }
 
 .track-draw {

@@ -36,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className={cn("font-sans", mono.variable)}>
-      <body className={`${mono.variable} ${condensed.variable} antialiased overflow-hidden`} >
+      <body className={`${mono.variable} ${condensed.variable} antialiased `} >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

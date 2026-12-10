@@ -27,7 +27,7 @@ export default async function SeasonOverviewPanel() {
     const constructorStandingsPromise = getConstructorStandingsBySeason(currentYear);
 
     return (
-        <div className="h-full overflow-hidden">
+        <div className="md:h-full overflow-hidden">
             <Tabs
                 tabs={[
                     {
@@ -40,8 +40,8 @@ export default async function SeasonOverviewPanel() {
                         )
                     },
                     {
-                        id: "Constructors",
-                        label: "Constructors",
+                        id: "Teams",
+                        label: "Teams",
                         content: (
                             <Suspense fallback={<StandingsListSkeleton rows={12} showDelta />}>
                                 <ConstructorStandings constructorStandingsPromise={constructorStandingsPromise} driversPromise={driversPromise} />

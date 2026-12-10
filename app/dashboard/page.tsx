@@ -9,40 +9,63 @@ import UsersDriverOpinionsSkeleton from '@/components/ui/dashboard/driversOvervi
 import AuthWidgetServer from "@/components/server/AuthWidgetServer"
 import NextRaceWeekendServer from './_components/NextRaceWeekendServer'
 import NextRaceWeekendSkeleton from '@/components/ui/dashboard/nextRaceWeekend/NextRaceWeekendSkeleton'
+import { DashboardViews } from '@/components/ui/dashboard/DashboarViews'
+
+const showOnly = {
+  race: 'max-md:group-data-[active=standings]/dash:hidden max-md:group-data-[active=spotlight]/dash:hidden',
+  spotlight: 'max-md:group-data-[active=race]/dash:hidden max-md:group-data-[active=standings]/dash:hidden',
+  standings: 'max-md:group-data-[active=race]/dash:hidden max-md:group-data-[active=spotlight]/dash:hidden',
+}
+
 
 export default async function Dashboard() {
   return (
-    <div>
+    <div className="px-gutter-dashboard">
       <DashboardNavbar >
         <Suspense fallback={<AuthWidgetSkeleton />}>
           <AuthWidgetServer />
         </Suspense>
       </DashboardNavbar>
-      <div className="flex flex-row justify-between gap-10 h-[calc(100vh-126px)]">
 
-        <div className='leftSide w-[60%] flex flex-col gap-2 '>
-          <Card className="flex-2">
-            <Suspense fallback={<NextRaceWeekendSkeleton />}>
-              <NextRaceWeekendServer />
-            </Suspense>
-          </Card>
+      <DashboardViews>
+        <main
+          className="
+            grid grid-cols-1 gap-4
+            lg:h-[calc(100vh-126px)]
+            lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]
+            lg:grid-rows-1
+            pb-8
+            lg:pb-0
+          "
+        >
+          <div className="grid min-h-0 content-start gap-4 max-md:contents lg:h-full lg:grid-rows-[2fr_3fr]">
+            <Card className={showOnly.race}>
+              <Suspense fallback={<NextRaceWeekendSkeleton />}>
+                <NextRaceWeekendServer />
+              </Suspense>
+            </Card>
 
-          <Card className="flex-3" hasBorder={false} applyPadding={false}>
-            <Suspense fallback={<UsersDriverOpinionsSkeleton />}>
-              <UserDriverOpinionsServer />
-            </Suspense>
-          </Card>
-        </div>
-        <div className='rightSide w-[40%] flex flex-col gap-4'>
-          <Card className="flex-1" applyPadding={false} >
+            <Card
+              className={`lg:h-full ${showOnly.spotlight}`}
+              hasBorder={false}
+              applyPadding={false}
+            >
+              <Suspense fallback={<UsersDriverOpinionsSkeleton />}>
+                <UserDriverOpinionsServer />
+              </Suspense>
+            </Card>
+          </div>
+
+          <Card
+            applyPadding={false}
+            className={`min-h-0 overflow-y-auto lg:h-full ${showOnly.standings}`}
+          >
             <Suspense fallback={<SeasonOverviewPanelSkeleton />}>
               <SeasonOverviewPanel />
             </Suspense>
           </Card>
-        </div>
-      </div>
+        </main>
+      </DashboardViews>
     </div>
   )
 }
-
-
