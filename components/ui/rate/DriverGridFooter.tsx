@@ -27,17 +27,22 @@ export default function DriverGridFooter({ race }: {
 
 
     return (
-        <div className={`fixed bottom-0 w-full -mx-36 px-36 py-3 flex items-center gap-6 transition-colors duration-200 ${borderClass}`}>
+        <div className={`md:fixed md:bottom-0 w-full py-3 flex flex-col md:flex-row md:items-center md:gap-6 transition-colors duration-200 ${borderClass} px-gutter`}>
             {/* Race info */}
             <div className="flex flex-col gap-0.5 min-w-32 shrink-0">
                 <span className="text-lg uppercase tracking-wider font-condensed leading-none">Rate the race</span>
                 <span className="text-xs text-muted-foreground">{race.country_name} - Round {race.round} </span>
             </div>
 
-            <div className="w-px h-8 bg-border shrink-0" />
+            <div className="w-px h-8 bg-border shrink-0 hidden md:block" />
 
             {/* Rating */}
-            <RatingButtons value={localRating} onChange={handleRate} type="race" />
+            <div className="w-full hidden md:block">
+                <RatingButtons value={localRating} onChange={handleRate} type="race" />
+            </div>
+            <div className="w-full md:hidden">
+                <RatingButtons value={localRating} onChange={handleRate} type="driver" />
+            </div>
         </div>
     )
 }

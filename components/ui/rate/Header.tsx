@@ -1,16 +1,13 @@
 import Link from "next/link"
 import { RaceWithRatings } from "@/lib/types"
 import SavingState from "./SavingState"
+import { ChevronLeft } from "lucide-react"
 
 
 export default function Header({ raceWithRatings }: { raceWithRatings: RaceWithRatings }) {
-
-    const sessions = raceWithRatings.sessions
-
     return (
-        <div className="flex flex-col border-b border-card-border -mx-36 px-36">
+        <div className="flex flex-col border-b bg-card px-gutter">
             <TopBar raceWithRatings={raceWithRatings} />
-            {/*  <BottomBar sessions={sessions} /> */}
         </div>
     )
 }
@@ -26,16 +23,20 @@ function findLatestSession(sessions: RaceWithRatings["sessions"], now: Date) {
 
 function TopBar({ raceWithRatings }: { raceWithRatings: RaceWithRatings }) {
     return (
-        <div className="h-14 flex justify-between items-center -mx-36 px-36 bg-card">
+        <div className="h-14 flex justify-between items-center">
 
-            <div className="flex gap-4 items-center">
-                <Link href="/dashboard" className="text-muted-foreground border px-2 py-1 rounded hover:bg-muted">Back</Link>
-                <h2 className="font-condensed text-xl">Rate Drivers</h2>
+            <div className="flex gap-4 items-center h-full">
+                <Link href="/dashboard" className="flex items-center text-sm text-muted-foreground px-2 rounded hover:text-primary">
+                    <ChevronLeft className="w-4 h-4 inline-block mr-1" />
+                    Back
+                </Link>
+                <Seperator />
+                <h2 className="font-condensed text-xl sm:text-2xl">Rate Round</h2>
             </div>
 
             <div className="flex gap-4 items-baseline">
                 <SavingState />
-                <p className="font-condensed">
+                <p className="font-condensed hidden sm:block">
                     {raceWithRatings.race_name} - Round {raceWithRatings.round}
                 </p>
 
@@ -94,5 +95,12 @@ function BottomBar({ sessions }: { sessions: RaceWithRatings["sessions"] }) {
                 </div>
             </div>
         </div>
+    )
+}
+
+//Another seperator has hit the codebase xdd
+function Seperator() {
+    return (
+        <div className="h-[80%] w-px bg-border" />
     )
 }
