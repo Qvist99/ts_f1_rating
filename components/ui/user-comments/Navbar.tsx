@@ -11,7 +11,7 @@ export default async function Navbar({ children }: NavbarProps) {
     const currentYear = new Date().getFullYear()
 
     return (
-        <div className="flex items-center justify-between h-14 bg-card -mx-36 px-36 border-b gap-4">
+        <div className="flex items-center justify-between h-14 bg-card border-b gap-4 px-gutter">
             <div className="flex items-center gap-2 h-full">
                 <Link href="/dashboard" className="flex items-center text-sm text-muted-foreground px-2 rounded hover:text-primary">
                     <ChevronLeft className="w-4 h-4 inline-block mr-1" />
@@ -22,7 +22,7 @@ export default async function Navbar({ children }: NavbarProps) {
             </div>
 
             <div className="flex gap-4 items-center">
-                <div className="flex items-center px-3 py-1 text-muted-foreground bg-accent rounded font-condensed text-sm h-fit">
+                <div className="hidden md:flex items-center px-3 py-1 text-muted-foreground bg-accent rounded font-condensed text-sm h-fit">
                     <span>
                         {currentYear} SEASON
                     </span>

@@ -95,11 +95,16 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
 
     return (
         <div className="flex flex-col border-b border-border">
-            <div className="flex py-2.5 justify-between w-full items-center cursor-pointer h-21.25 hover:text-primary" onClick={onToggle} onMouseEnter={fetchComments} onFocus={fetchComments}>
-                <div className="flex items-center gap-4">
-                    <DriverInitials driverInitials={`${driver.first_name[0]}${driver.last_name[0]}`} teamColor={driver.team_color} className="h-12.5 w-12.5" />
+            <div
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3 gap-y-2 py-4 w-full items-center cursor-pointer hover:text-primary sm:flex sm:justify-between"
+                onClick={onToggle}
+                onMouseEnter={fetchComments}
+                onFocus={fetchComments}
+            >
+                <div className="contents sm:flex sm:items-center sm:gap-4">
+                    <DriverInitials driverInitials={`${driver.first_name[0]}${driver.last_name[0]}`} teamColor={driver.team_color} className="h-11 w-11 sm:h-12.5 sm:w-12.5" />
 
-                    <div className="flex flex-col">
+                    <div className="flex flex-col min-w-0">
                         <p className="font-condensed text-xl mt-1">{driver.first_name} {driver.last_name}</p>
                         <div className="flex items-center gap-2">
                             <div className="h-2 w-2 rounded-full mt-0.5" style={{ backgroundColor: `#${driver.team_color}` }}></div>
@@ -108,31 +113,27 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
                     </div>
                 </div>
 
-
-                <div className="flex items-center gap-6">
-                    <div className="flex gap-2">
+                <div className="contents sm:flex sm:items-center sm:gap-6">
+                    <div className="flex flex-wrap gap-2 col-start-2 col-span-2 row-start-2 empty:hidden">
                         <CommentTag type="positive" ammount={posCount} />
                         <CommentTag type="negative" ammount={negCount} />
-                        {/* Slight bug noted if no driver_ratings are available this wont show correct count until user has fetched comments. Has something to do with how we join data into the views table I think */}
                         <CommentTag type="myComments" ammount={myCommentsCount} />
-
                     </div>
 
-                    <div className="flex gap-2 items-center">
+                    <div className="flex gap-2 items-center col-start-3 row-start-1">
                         <AverageRating rating={stats.avg_rating_season} />
 
                         <span>
                             {isExpanded ? <ChevronUp className="w-5 h-5 text-muted-foreground" /> : <ChevronDown className="w-5 h-5 text-muted-foreground" />}
                         </span>
                     </div>
-
                 </div>
             </div>
 
             {isExpanded && (
                 <div className="bg-card border rounded my-3">
                     <div className="topbar bg-card-bg p-4 flex items-center justify-between">
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-4 w-full">
                             <div className="flex flex-col">
                                 <p className={`font-condensed text-3xl ${ratingColor(stats.avg_rating_season)}`}>{stats.avg_rating_season ? stats.avg_rating_season.toFixed(1) : "N/A"}</p>
                                 <p className="text-muted-foreground text-xs">AVG RATING</p>
@@ -150,7 +151,7 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
                     {loading ? (
                         <CommentColumnsSkeleton />
                     ) : (
-                        <div className="grid grid-cols-2" style={{ minHeight: 260 }}>
+                        <div className="grid grid-cols-1 md:grid-cols-2" style={{ minHeight: 260 }}>
                             <CommentColumn
                                 type="positive"
                                 comments={[...myPosComments.map(c => ({ ...c, isYou: true })), ...posComments.map(c => ({ ...c, isYou: false }))]}
@@ -199,7 +200,7 @@ function CommentColumn({ type, comments, count }: {
                     </div>
                 ) : (
                     comments.map(c => (
-                        <div key={c.id} className={`relative px-4 py-2.5 border-b border-l-3 last:border-0 text-[13px] leading-relaxed ${isPos ? "border-l-positive" : "border-l-destructive"}`}>
+                        <div key={c.id} className={`relative px-4 py-2.5 border-b border-l-3 last:border-b-0 text-[13px] leading-relaxed ${isPos ? "border-l-positive" : "border-l-destructive"}`}>
                             <div className="mb-1.5">{c.text}</div>
                             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
 

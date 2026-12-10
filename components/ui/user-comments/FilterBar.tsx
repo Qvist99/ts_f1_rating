@@ -12,16 +12,18 @@ interface FilterBarProps {
 
 export default function FilterBar({ search, onSearch, sort, onSort }: FilterBarProps) {
     return (
-        <div className="flex items-center gap-12 mb-4 bg-card -mx-36 px-36 h-14 border-b">
+        <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-12 mb-4 bg-card border-b py-4 px-gutter">
+
             <div>
                 <input
                     type="text"
                     placeholder="Search drivers..."
                     value={search}
                     onChange={e => onSearch(e.target.value)}
-                    className="bg-background border rounded px-3 py-2 text-sm flex-1 outline-none"
+                    className="bg-background border rounded px-3 py-2 text-sm flex-1 outline-none w-full"
                 />
             </div>
+
             <div className="flex items-center gap-2 h-full">
 
                 <Seperator />
