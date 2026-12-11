@@ -4,7 +4,7 @@ import { ChevronLeft } from "lucide-react";
 
 export default function AccountNavbar() {
     return (
-        <div className="flex items-center justify-between h-14 bg-accent -mx-36 px-36 border-b gap-4">
+        <div className="flex items-center justify-between h-14 bg-accent border-b gap-4 px-gutter">
             <div className="flex items-center gap-2 h-full">
                 <Link href="/dashboard" className="mt-1 flex items-center text-text-muted px-2 rounded hover:text-primary">
                     <ChevronLeft className="w-4 h-4 inline-block mr-1" />

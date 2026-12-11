@@ -38,7 +38,7 @@ export default function StandingsList({ items, valueSuffix, showRatingBar, showD
 
 
                 return (
-                    <div key={index} className="flex items-center justify-between py-2 hover:bg-border -mx-4 px-4 border-b border-border last:border-b-0">
+                    <div key={index} className="flex items-center justify-between py-2 hover:bg-border -mx-4 px-4 border-b last:border-b-0">
                         <div className="flex items-center gap-2 flex-1 min-w-0 mr-4">
                             <div className="flex items-center justify-center w-6.25">
                                 <span className="text-muted-foreground">{item.position}</span>
@@ -63,7 +63,7 @@ export default function StandingsList({ items, valueSuffix, showRatingBar, showD
                         <div className="flex items-center justify-between w-30 shrink-0">
                             <div className="flex items-center justify-center w-10 text-sm">
                                 {showDelta && (
-                                    <span className={`flex font-bold ${positionChangeColor}`}>
+                                    <span className={`hidden sm:flex font-bold ${positionChangeColor}`}>
                                         {positionChangeSymbol} {positionChangeAsLabel}
                                     </span>
                                 )}

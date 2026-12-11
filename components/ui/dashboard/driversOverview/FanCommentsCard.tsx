@@ -33,20 +33,25 @@ export default function FanCommentsCard({ driver }: FanCommentsCardProps) {
         slidePages.push(randomizedComments.slice(i, i + commentsPerSlide));
     }
 
+    const SLOT = 'grid-rows-[repeat(3,5.5rem)]'
 
     return (
-        <div className="py-4 px-4 flex flex-col h-full gap-2">
-            <div>
-                <p className="text-xl font-condensed">Fan Comments</p>
-            </div>
+        <div className="flex h-full flex-col gap-2 px-4 py-4">
+            <p className="shrink-0 font-condensed text-xl">Fan Comments</p>
 
-            <div className="h-full">
+            <div className="min-h-0 flex-1">
                 <Slider
-                    pages={slidePages.map((comments, index) => (
-                        <div key={index} className="flex flex-col gap-2 ">
-                            {comments.map((c, idx) => (
-                                <Comment key={idx} comment={c.comment.text} type={c.type} />
-                            ))}
+                    pages={(slidePages.length ? slidePages : [[]]).map((comments, index) => (
+                        <div key={index} className={`grid content-start gap-2 ${SLOT}`}>
+                            {comments.length === 0 ? (
+                                <p className="row-span-3 py-6 text-center text-sm text-muted-foreground">
+                                    No comments yet
+                                </p>
+                            ) : (
+                                comments.map((c, idx) => (
+                                    <Comment key={idx} comment={c.comment.text} type={c.type} />
+                                ))
+                            )}
                         </div>
                     ))}
                 />
@@ -75,7 +80,8 @@ function Comment({ comment, type }: { comment: string; type: "positive" | "negat
                         </>
                     }
                 </div>
-                <p className="text-xs text-text-primary font-medium">{comment}</p>
+                {/* Replace title in future with actual tooltip */}
+                <p className="text-xs text-text-primary font-medium line-clamp-2" title={comment}>{comment}</p>
             </div>
             {/* Placeholder until we have rewritten the comment functionality */}
             <p className="text-xs text-muted-foreground">user - Las Vegas 2026</p>

@@ -15,8 +15,8 @@ export default function Hero({ races }: HeroProps) {
 
     console.log(currOrNextRace)
 
-    const d = getTrack(63);
-
+    const d = getTrack(70);
+    //madring missing 153
 
     const round = currOrNextRace?.round || "1"
     const raceLocation = currOrNextRace?.race_location || "Sakhir"
@@ -46,18 +46,22 @@ export default function Hero({ races }: HeroProps) {
 
 
     return (
-        <section id="hero">
-            <header className="relative flex min-h-[70svh] flex-col">
-                <div className="mx-auto grid w-full max-w-420 flex-1 items-center gap-8  md:grid-cols-2 ">
-                    {d && <div className="md:order-2"><TrackOutline d={d} /></div>}
-                    <div className="md:order-1">
+        <section id="hero" className="px-gutter-landing">
+            <header className="flex min-h-[60svh] flex-col pt-25 pb-10 lg:min-h-[70svh] lg:py-0">
+                <div className="mx-auto grid w-full max-w-420 flex-1 items-center gap-10 lg:grid-cols-2 lg:gap-8">
+                    <div>
                         <p className="text-sm text-muted-foreground">Round {round} · {raceLocation}</p>
-                        <h1 className="mt-3 font-condensed text-6xl font-bold leading-none md:text-9xl">
-                            {raceNameWithoutGrandPrix}<br />Grand Prix
+                        <h1 className="mt-1 lg:mt-3 font-condensed text-4xl font-bold leading-none sm:text-6xl md:text-7xl xl:text-9xl">
+                            {raceNameWithoutGrandPrix}<br className="hidden lg:block" /> <span className="whitespace-nowrap">Grand Prix</span>
                         </h1>
-                        <p className="mt-5 text-muted-foreground">{raceDate}</p>
+                        <p className="lg:mt-5 text-muted-foreground">{raceDate}</p>
                         <RaceWeekendStatus isRaceWeekendLive={isRaceWeekendLive} isRatingPeriodActive={isRatingPeriodActive} isUpcomingRace={isUpcomingRace} />
                     </div>
+                    {d && (
+                        <div className="w-full md:max-w-xl lg:max-w-none">
+                            <TrackOutline d={d} />
+                        </div>
+                    )}
                 </div>
             </header>
         </section>

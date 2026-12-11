@@ -7,11 +7,11 @@ export default function DriversListSkeleton() {
         <div>
             {/* Mirrors FilterBar */}
             <div className="mb-4">
-                <Skeleton className="h-14 -mx-36 px-36 rounded-none" />
+                <Skeleton className="h-17 rounded-none" />
             </div>
 
 
-            <div className="overflow-scroll h-screen pb-40">
+            <div className="overflow-scroll h-screen pb-40 px-gutter">
                 {Array.from({ length: ROW_COUNT }).map((_, i) => (
                     <DriverCardRowSkeleton key={i} />
                 ))}

@@ -17,11 +17,11 @@ export default async function UsersDriverOpinions({ driversWithStatsAndRace }: U
     return (
         <Slider
             pages={driversWithStatsAndRace.map(driver => (
-                <div className="h-full flex gap-2 bg-card">
-                    <div className="bg-card-bg border-2 border-card-border h-full w-[50%] rounded ">
+                <div className="h-full flex flex-col md:flex-row gap-2 bg-card">
+                    <div className="bg-card-bg border-2 border-card-border h-full rounded md:w-[50%]">
                         <DriverCard driver={driver} />
                     </div>
-                    <div className="bg-card-bg border-2 border-card-border h-full w-[50%] rounded ">
+                    <div className="bg-card-bg border-2 border-card-border h-full rounded md:w-[50%]">
                         <FanCommentsCard driver={driver} />
                     </div>
                 </div>

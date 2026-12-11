@@ -41,7 +41,7 @@ export default function Schedule({ races }: ScheduleProps) {
     }, [])
 
     return (
-        <section id="schedule" className="py-16 border-t -mx-60 px-60">
+        <section id="schedule" className="py-16 border-t px-gutter-landing">
             <SectionLabel>2026 Calendar</SectionLabel>
             <h2 className="font-condensed font-extrabold text-[clamp(1.6rem,2.5vw,2.4rem)] uppercase tracking-[-0.01em] leading-none">
                 Race schedule

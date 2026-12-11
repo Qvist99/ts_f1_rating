@@ -12,18 +12,18 @@ interface DataShowcaseProps {
 
 export default function DataShowcase() {
     return (
-        <section id="standings" className="py-24 border-t grid grid-cols-2 gap-20 -mx-60 px-60">
+        <section id="standings" className="py-24 border-t grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-20 px-gutter-landing">
 
             {/* Copy */}
             <div>
                 <SectionLabel>Standings & Ratings</SectionLabel>
-                <h2 className="font-condensed font-extrabold text-[clamp(2rem,3.5vw,3.2rem)] uppercase tracking-[-0.01em] leading-none mb-8 max-w-120">
+                <h2 className="font-condensed font-extrabold text-[clamp(2rem,3.5vw,3.2rem)] uppercase tracking-[-0.01em] leading-none mb-8 lg:max-w-120">
                     Points tell one story. Fans tell another.
                 </h2>
-                <p className="text-muted-foreground font-light leading-[1.75] max-w-100 mb-4">
+                <p className="text-muted-foreground font-light leading-[1.75] lg:max-w-100 mb-4">
                     Follow the championship the way you always have, with live driver and constructor standings updated after every round.
                 </p>
-                <p className="text-muted-foreground font-light leading-[1.75] max-w-100">
+                <p className="text-muted-foreground font-light leading-[1.75] lg:max-w-100">
                     Then flip to the fan view. See which drivers and which races the crowd rated highest, and where that disagrees with the points table.
                 </p>
                 <div className="mt-8">
@@ -73,7 +73,6 @@ function DataCard() {
 
             <div className="min-h-123.75">
                 <Tabs
-                    paddingBottom={false}
                     tabs={[
                         { id: "Drivers", label: "Drivers", content: <StandingsList items={standingsListItems} valueSuffix="pts" showRatingBar={false} showDelta={true} emptyStateText="No driver standings available" /> },
                         { id: "Constructors", label: "Constructors", content: <StandingsList items={constructorStandingsListItems} valueSuffix="pts" showRatingBar={false} showDelta={true} emptyStateText="No constructor standings available" /> },

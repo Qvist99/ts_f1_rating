@@ -29,7 +29,7 @@ export function RatingButtons({
     )
 
     const buttonGrid = (
-        <div className="grid grid-cols-10 gap-1 flex-1">
+        <div className="grid grid-cols-5 sm:grid-cols-10 gap-1 flex-1">
             {Array.from({ length: 10 }, (_, i) => i + 1).map(n => (
                 <button
                     key={n}

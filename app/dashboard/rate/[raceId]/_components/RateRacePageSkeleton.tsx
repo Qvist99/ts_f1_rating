@@ -3,10 +3,10 @@ import Link from 'next/link'
 
 export default function RateRacePageSkeleton() {
     return (
-        <>
+        <div className="px-gutter">
             <HeaderSkeleton />
             <DriverGridSkeleton />
-        </>
+        </div>
     )
 }
 

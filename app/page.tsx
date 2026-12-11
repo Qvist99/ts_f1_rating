@@ -20,7 +20,7 @@ async function LandingPage() {
 
   return (
     <main
-      className="-mx-36 px-60 min-h-screen max-h-screen overflow-y-scroll scroll-smooth"
+      className="h-dvh overflow-y-scroll scroll-smooth"
     >
       <Navbar />
       <Hero races={races} />

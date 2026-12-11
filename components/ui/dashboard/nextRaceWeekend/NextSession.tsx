@@ -14,10 +14,10 @@ export default function NextSession({ sessions }: { sessions: RaceSession[] }) {
 
     const sessionDateAndTime = nextSession ? `${new Date(nextSession.date_start).toLocaleDateString("en-US", { month: "short", day: "numeric" })} - ${new Date(nextSession.date_start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : "";
 
-
     return (
-        <div className="w-full border-r border-card-border -mx-4 px-4 -my-2 py-2">
-            <div className="flex justify-between bg-primary/7 -mx-4 px-4 -my-2 border-b-2  py-2 min-h-15">
+
+        <div className="w-full md:border-r md:-mx-4 md:px-4 md:-my-2 md:py-2">
+            <div className="flex justify-between bg-primary/7 -mx-4 px-4 -my-2 border-b-2 py-2 min-h-15">
                 <div className="flex flex-col justify-center ">
                     {isWeekendOver ? (
                         <p className="text-muted-foreground font-bold text-xs">WEEKEND FINISHED</p>
@@ -29,7 +29,8 @@ export default function NextSession({ sessions }: { sessions: RaceSession[] }) {
                     ) : (
                         <>
                             <p className="text-muted-foreground text-xs">NEXT UP - {nextSession.session_name.toUpperCase()}</p>
-                            <p className="text-primary text-xl font-bold leading-none">{sessionDateAndTime}</p>
+
+                            <p className="text-primary text-lg sm:text-xl font-bold leading-none">{sessionDateAndTime}</p>
                         </>
                     )}
                 </div>
@@ -68,18 +69,6 @@ function SessionTimes({ sessions, currentTime, nextSessionId }: { sessions: Race
             minute: '2-digit'
         });
     };
-
-    const dotColor = (session: RaceSession) => {
-        if (session.session_type === "Practice") {
-            return "#4A9EFF"
-        } else if (session.session_type === "Qualifying") {
-            return "#FFD60A"
-        } else if (session.session_type === "Race") {
-            return "#FF3B30"
-        }
-    }
-
-
 
     return (
         <div className="mt-4 flex flex-col gap-1">

@@ -23,17 +23,17 @@ export default function FanOpinion({ races }: FanOpinionProps) {
     const latestRace = getLatestRace(races)
 
     return (
-        <section id="fan-opinion" className="py-24 border-t grid grid-cols-2 gap-20 items-center -mx-60 px-60">
+        <section id="fan-opinion" className="py-24 border-t grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-20 px-gutter-landing">
             {/* Copy */}
-            <div>
+            <div className="w-full">
                 <SectionLabel>Fan Opinion</SectionLabel>
-                <h2 className="font-condensed font-extrabold text-[clamp(2rem,3.5vw,3.2rem)] uppercase tracking-[-0.01em] leading-none mb-8 max-w-120">
+                <h2 className="font-condensed font-extrabold text-[clamp(2rem,3.5vw,3.2rem)] uppercase tracking-[-0.01em] leading-none mb-8 lg:max-w-120">
                     Say exactly what you think
                 </h2>
-                <p className=" text-muted-foreground font-light leading-[1.75] max-w-100 mb-4">
+                <p className=" text-muted-foreground font-light leading-[1.75] lg:max-w-100 mb-4">
                     Score each driver from 1 to 10 after every round. Leave a positive or negative comment. Watch your opinion stack up against other fans.
                 </p>
-                <p className=" text-muted-foreground font-light leading-[1.75] max-w-100">
+                <p className=" text-muted-foreground font-light leading-[1.75] lg:max-w-100">
                     Fan ratings are independent of championship points — a driver can lead the standings and still be rated poorly by the crowd. That's the whole point.
                 </p>
                 <div className="mt-8">
@@ -65,7 +65,7 @@ export default function FanOpinion({ races }: FanOpinionProps) {
                     </div>
                 </div>
 
-                <div className="flex gap-1.25 px-4.5 py-3.5 border-b border-card-border">
+                <div className="grid grid-cols-5 sm:grid-cols-10 gap-1 flex-1 px-4.5 py-3.5 border-b">
                     {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
                         <button
                             key={n}
@@ -73,7 +73,7 @@ export default function FanOpinion({ races }: FanOpinionProps) {
                             className={`flex-1 py-2.25 rounded-[3px] font-condensed text-[0.85rem] font-bold cursor-pointer text-center border transition-all
                 ${selected === n
                                     ? 'bg-primary text-background border border-primary'
-                                    : 'bg-background border border-card-border text-muted-foreground hover:text-foreground hover:border-muted-foreground'
+                                    : 'bg-background border text-muted-foreground hover:text-foreground hover:border-muted-foreground'
                                 }`}
                         >
                             {n}
@@ -82,7 +82,7 @@ export default function FanOpinion({ races }: FanOpinionProps) {
                 </div>
 
                 <div className="px-4.5 py-3.5">
-                    <div className="text-[0.7rem] text-[#555] uppercase tracking-[0.08em] mb-2.5">Fan Comments</div>
+                    <div className="text-[0.7rem] text-muted-foreground uppercase tracking-[0.08em] mb-2.5">Fan Comments</div>
                     {COMMENTS.map((c, i) => (
                         <div key={i} className="flex gap-2.5 py-2 border-t border-card-border text-[0.82rem] items-start">
                             <span className={`text-[0.68rem] mt-0.5 shrink-0 ${c.positive ? 'text-positive' : 'text-destructive'}`}>
