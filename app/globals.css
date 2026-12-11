@@ -125,6 +125,16 @@
   }
 }
 
+/* Landing page gutter */
+@utility px-gutter-landing {
+  padding-inline: clamp(
+    1rem,
+    max(8.84vw - 1.07rem, 22.5vw - 12rem),
+    15rem
+  );
+}
+
+
 /* Dashboard: narrower at the breakpoints where the two columns get tight */
 @utility px-gutter-dashboard {
   padding-inline: 1rem;
