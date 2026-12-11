@@ -27,12 +27,12 @@ export default function DataShowcase() {
                     Then flip to the fan view. See which drivers and which races the crowd rated highest, and where that disagrees with the points table.
                 </p>
                 <div className="mt-8">
-                    <Link
+                    {/* <Link
                         href="/dashboard/user-comments"
                         className="inline-flex items-center gap-2 bg-primary text-background font-condensed font-bold text-sm tracking-[0.08em] uppercase py-3 px-5.5 rounded hover:bg-primary/80 transition-all"
                     >
                         Explore the Data
-                    </Link>
+                    </Link> */}
                 </div>
             </div>
 
@@ -71,7 +71,7 @@ function DataCard() {
                 </div>
             </div>
 
-            <div className="min-h-123.75">
+            <div className=" h-128 md:h-124">
                 <Tabs
                     tabs={[
                         { id: "Drivers", label: "Drivers", content: <StandingsList items={standingsListItems} valueSuffix="pts" showRatingBar={false} showDelta={true} emptyStateText="No driver standings available" /> },
@@ -85,12 +85,12 @@ function DataCard() {
             {/* Footer */}
             <div className="flex items-center justify-between px-4.5 py-2.75 border-t border-card-border bg-card">
                 <span className="text-[0.7rem] text-muted-foreground">Fan-powered ratings · {season} Season</span>
-                <Link
+                {/* <Link
                     href="/dashboard"
                     className="font-condensed text-[0.72rem] font-bold tracking-[0.08em] uppercase px-3.5 py-2.5 rounded-xs border border-primary text-primary hover:bg-primary hover:text-background transition-colors"
                 >
                     Rate Drivers
-                </Link>
+                </Link> */}
             </div>
         </div>
     )

@@ -36,14 +36,14 @@ export default function FanOpinion({ races }: FanOpinionProps) {
                 <p className=" text-muted-foreground font-light leading-[1.75] lg:max-w-100">
                     Fan ratings are independent of championship points — a driver can lead the standings and still be rated poorly by the crowd. That's the whole point.
                 </p>
-                <div className="mt-8">
+                {/* <div className="mt-8">
                     <Link
                         href="/dashboard"
                         className="inline-flex items-center gap-2 bg-primary text-background font-condensed font-bold text-sm tracking-[0.08em] uppercase py-3 px-5.5 rounded hover:bg-primary/80 transition-all"
                     >
                         Open the App
                     </Link>
-                </div>
+                </div> */}
             </div>
 
             {/* Rating mock */}
