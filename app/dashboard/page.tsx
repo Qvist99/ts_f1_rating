@@ -1,15 +1,15 @@
-import Card from '@/components/ui/dashboard/Card'
+import { Card } from '@/components/dashboard/Card'
 import UserDriverOpinionsServer from './_components/UserDriverOpinionsServer'
-import SeasonOverviewPanel from '@/components/ui/dashboard/SeasonOverview/SeasonOverviewPanel'
-import { DashboardNavbar } from '@/components/ui/dashboard/DashboardNavbar'
+import { SeasonOverviewPanel } from '@/components/dashboard/SeasonOverview/SeasonOverviewPanel'
+import { DashboardNavbar } from '@/components/dashboard/DashboardNavbar'
 import { Suspense } from "react"
-import AuthWidgetSkeleton from "@/components/ui/authWidget/AuthWidgetSkeleton"
-import { SeasonOverviewPanelSkeleton } from '@/components/ui/dashboard/SeasonOverview/SeasonOverviewPanelSkeleton'
-import UsersDriverOpinionsSkeleton from '@/components/ui/dashboard/driversOverview/UsersDriverOpinionsSkeleton'
-import AuthWidgetServer from "@/components/server/AuthWidgetServer"
+import AuthWidgetSkeleton from "@/components/authWidget/AuthWidgetSkeleton"
+import { SeasonOverviewPanelSkeleton } from '@/components/dashboard/SeasonOverview/SeasonOverviewPanelSkeleton'
+import { UsersDriverOpinionsSkeleton } from '@/components/dashboard/driversOverview/UsersDriverOpinionsSkeleton'
+import AuthWidgetServer from "@/components/authWidget/server/AuthWidgetServer"
 import NextRaceWeekendServer from './_components/NextRaceWeekendServer'
-import NextRaceWeekendSkeleton from '@/components/ui/dashboard/nextRaceWeekend/NextRaceWeekendSkeleton'
-import { DashboardViews } from '@/components/ui/dashboard/DashboarViews'
+import { NextRaceWeekendSkeleton } from '@/components/dashboard/nextRaceWeekend/NextRaceWeekendSkeleton'
+import { DashboardViews } from '@/components/dashboard/DashboarViews'
 
 const showOnly = {
   race: 'max-md:group-data-[active=standings]/dash:hidden max-md:group-data-[active=spotlight]/dash:hidden',
