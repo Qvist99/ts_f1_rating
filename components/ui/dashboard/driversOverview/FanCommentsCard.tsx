@@ -2,7 +2,6 @@ import Slider from "@/components/ui/dashboard/Slider"
 import { DriverWithCommentsAndStats } from "@/lib/types"
 import { shuffleArray } from "@/lib/utils";
 
-
 interface FanCommentsCardProps {
     driver: DriverWithCommentsAndStats & {
         best_race: {
@@ -49,7 +48,7 @@ export default function FanCommentsCard({ driver }: FanCommentsCardProps) {
                                 </p>
                             ) : (
                                 comments.map((c, idx) => (
-                                    <Comment key={idx} comment={c.comment.text} type={c.type} />
+                                    <Comment key={idx} comment={c.comment} />
                                 ))
                             )}
                         </div>
@@ -62,15 +61,25 @@ export default function FanCommentsCard({ driver }: FanCommentsCardProps) {
 
 
 
-function Comment({ comment, type }: { comment: string; type: "positive" | "negative" }) {
-    const alternateHex = type === "positive" ? "#19f58c" : "#ff4d5e";
+function Comment({ comment }: {
+    comment: {
+        text: string;
+        type: "positive" | "negative";
+        updated_at: string;
+        profiles: { display_name: string | null } | null;
+        races: { race_name: string } | null;
+    };
+}) {
+    const alternateHex = comment.type === "positive" ? "#19f58c" : "#ff4d5e";
+    const year = new Date(comment.updated_at).getFullYear();
+    const raceNameWithShortGp = comment.races?.race_name.replace("Grand Prix", "GP").trim();
 
     return (
         <div className="flex flex-col justify-between border-l-4 min-h-20 max-h-27 px-2 py-1 bg-accent" style={{ borderColor: alternateHex }} >
             <div>
 
                 <div className="flex gap-2 items-center text-xs" style={{ color: alternateHex }}>
-                    {type === "positive" ?
+                    {comment.type === "positive" ?
                         <>
                             <p>Positive</p>
                         </>
@@ -81,10 +90,10 @@ function Comment({ comment, type }: { comment: string; type: "positive" | "negat
                     }
                 </div>
                 {/* Replace title in future with actual tooltip */}
-                <p className="text-xs text-text-primary font-medium line-clamp-2" title={comment}>{comment}</p>
+                <p className="text-xs text-text-primary font-medium line-clamp-2" title={comment.text}>{comment.text}</p>
             </div>
-            {/* Placeholder until we have rewritten the comment functionality */}
-            <p className="text-xs text-muted-foreground">user - Las Vegas 2026</p>
+
+            <p className="text-xs text-muted-foreground">{comment.profiles?.display_name || "Unknown User"} - {raceNameWithShortGp ?? ""} {year}</p>
         </div>
     )
 }

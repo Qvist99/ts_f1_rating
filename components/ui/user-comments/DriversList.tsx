@@ -20,7 +20,7 @@ export default function DriversList({ drivers, user }: DriversListProps) {
     const filteredDrivers = useMemo(() => {
         return drivers
             .filter(d =>
-                `${d.first_name} ${d.last_name}`
+                `${d.drivers.first_name} ${d.drivers.last_name}`
                     .toLowerCase()
                     .includes(search.toLowerCase())
             )
@@ -42,10 +42,10 @@ export default function DriversList({ drivers, user }: DriversListProps) {
             <div className="pb-8 px-gutter">
                 {filteredDrivers.map((driver, index) => (
                     <DriverCard
-                        key={driver.id}
+                        key={driver.drivers.id}
                         driver={driver}
-                        isExpanded={expandedDriverId === driver.id}
-                        onToggle={() => handleExpand(driver.id)}
+                        isExpanded={expandedDriverId === driver.drivers.id}
+                        onToggle={() => handleExpand(driver.drivers.id)}
                         user={user}
                     />
                 ))}

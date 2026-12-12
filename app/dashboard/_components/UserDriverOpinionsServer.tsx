@@ -1,12 +1,13 @@
 import UsersDriverOpinions from '@/components/ui/dashboard/driversOverview/UsersDriverOpinions'
 import { getDriversWithComments, getDriversWithStatsByIds } from "@/lib/supabase/queries/drivers"
 import { getRaceSummary } from "@/lib/supabase/queries/races";
+import { getCurrentSeason } from "@/lib/supabase/queries/season";
 import { connection } from "next/server";
 
 
 export default async function UserDriverOpinionsServer() {
     await connection();
-    const currentYear = new Date().getFullYear()
+    const currentYear = await getCurrentSeason();
 
     const { data: drivers, error: driversError } = await getDriversWithComments(currentYear, 15);
 

@@ -5,7 +5,12 @@ import { useEffect, useState } from "react"
 import DriverGridCard from "./DriverGridCard"
 import DriverGridFooter from "./DriverGridFooter"
 
-export default function DriverGrid({ drivers, race }: { drivers: DriverWithRatings[], race: RaceWithRatings }) {
+interface DriverGridProps {
+    drivers: DriverWithRatings[]
+    race: RaceWithRatings
+}
+
+export default function DriverGrid({ drivers, race }: DriverGridProps) {
     const setRatedDriverCount = useRatingStore((state) => state.setRatedDriverCount)
     const [search, setSearch] = useState("");
 
@@ -16,8 +21,8 @@ export default function DriverGrid({ drivers, race }: { drivers: DriverWithRatin
 
     // Sort drivers by team and then filter by the search value from driverGridHeader searchbar
     let sortedDrivers = [...drivers].sort((a, b) => {
-        if (a.team_name < b.team_name) return -1
-        if (a.team_name > b.team_name) return 1
+        if (a.driver_entries[0].team_name < b.driver_entries[0].team_name) return -1
+        if (a.driver_entries[0].team_name > b.driver_entries[0].team_name) return 1
         return 0
     });
 

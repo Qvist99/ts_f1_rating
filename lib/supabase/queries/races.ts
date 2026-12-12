@@ -52,7 +52,7 @@ export async function getRaceSummary(raceId: string) {
         .single();
 }
 
-export async function getLastFiveRaces() {
+export async function getLastFiveRaces(year: number) {
     const supabase = await createClient();
 
     const currentDate = new Date().toISOString();
@@ -62,14 +62,16 @@ export async function getLastFiveRaces() {
         .select("id")
         .lte("date_end", currentDate)
         .eq("is_cancelled", false)
+        .eq("season", year)
         .order("date_end", { ascending: false })
         .limit(5);
 }
 
-export async function getRaceRatingStats() {
+export async function getRaceRatingStats(year: number) {
     const supabase = await createClient();
 
     return supabase
         .from("race_rating_stats")
-        .select("*");
+        .select("*")
+        .eq("season", year);
 }

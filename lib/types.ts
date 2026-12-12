@@ -6,6 +6,9 @@ export type Races = Database["public"]["Tables"]["races"]["Row"];
 
 export type Drivers = Database["public"]["Tables"]["drivers"]["Row"];
 
+export type DriverEntries =
+    Database["public"]["Tables"]["driver_entries"]["Row"];
+
 export type RaceRatings = Database["public"]["Tables"]["race_ratings"]["Row"];
 
 export type DriverRatings =
@@ -74,11 +77,23 @@ export type ConstructorStandingFromApi = {
 };
 
 export type DriverWithCommentsAndStats = Drivers & {
-    driver_comments: DriverComments[];
+    driver_entries: Omit<DriverEntries, "driver_id" | "season">[];
+    driver_comments: {
+        text: string;
+        type: "positive" | "negative";
+        updated_at: string;
+        races: {
+            race_name: string;
+        };
+        profiles: {
+            display_name: string | null;
+        };
+    }[];
     driver_stats: DriverStats;
 };
 
 export type DriverWithRatings = Drivers & {
+    driver_entries: DriverEntries[];
     driver_ratings: DriverRatings[];
 };
 
@@ -110,12 +125,17 @@ export interface Comment {
     updated_at: string;
 }
 
-export type DriverWithStats = Drivers & {
+export type DriverWithStats = DriverEntries & {
+    drivers: Drivers;
     driver_stats: DriverStats;
 };
 
+export type DriverWithSeasonData = DriverEntries & {
+    drivers: Drivers;
+};
+
 export type DriversPromise = PromiseLike<
-    PostgrestSingleResponse<Drivers[]>
+    PostgrestSingleResponse<DriverWithSeasonData[]>
 >;
 
 export type DriversStatsPromise = PromiseLike<

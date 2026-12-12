@@ -41,7 +41,7 @@ export default function DriverRatings({ driversPromise, driversStatsPromise }: D
     // Make sure we only render drivers that have stats.
     const standingsListItems = drivers
         .map((driver) => {
-            const stats = driversStats?.find((stat) => stat.driver_id === driver.id)
+            const stats = driversStats?.find((stat) => stat.driver_id === driver.drivers.id)
 
             if (!stats) return null
 
@@ -59,7 +59,7 @@ export default function DriverRatings({ driversPromise, driversStatsPromise }: D
                 position: 0,
                 previous_position: 0,
                 value: averageRating,
-                mainLabel: `${driver.first_name} ${driver.last_name}`,
+                mainLabel: `${driver.drivers.first_name} ${driver.drivers.last_name}`,
                 hexColor: `#${driver.team_color}`,
                 subLabel: driver.team_name
             }

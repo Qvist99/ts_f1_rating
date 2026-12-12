@@ -22,12 +22,17 @@ const ratingColor = (r: number | null) => {
     return "text-destructive"
 }
 
+interface CommentWithRelations extends Comment {
+    races: { race_name: string } | null;
+    profiles: { display_name: string | null } | null;
+}
+
 
 export default function DriverCard({ driver, isExpanded, onToggle, user }: DriverCardProps) {
     const [modalOpen, setModalOpen] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [comments, setComments] = useState<Comment[]>([]);
-    const [myComments, setMyComments] = useState<Comment[]>([]);
+    const [comments, setComments] = useState<CommentWithRelations[]>([]);
+    const [myComments, setMyComments] = useState<CommentWithRelations[]>([]);
     const [fetched, setFetched] = useState(false);
     const fetchingRef = useRef(false);
 
@@ -38,6 +43,7 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
     const negComments = comments.filter(c => c.type === "negative");
     const myPosComments = myComments.filter(c => c.type === "positive");
     const myNegComments = myComments.filter(c => c.type === "negative");
+
 
 
     const posCount = fetched
@@ -64,8 +70,8 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
 
         const { data, error } = await supabase
             .from("driver_comments")
-            .select("*")
-            .eq("driver_id", driver.id);
+            .select("*, races(race_name), profiles(display_name)")
+            .eq("driver_id", driver.drivers.id);
 
         if (error) {
             console.error("Error fetching comments:", error);
@@ -83,7 +89,7 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
         setLoading(false);
         fetchingRef.current = false;
 
-    }, [driver.id, user, fetched, supabase])
+    }, [driver.drivers.id, user, fetched, supabase])
 
 
     //fallback: We still fetch in expand if hover never fired.
@@ -102,10 +108,10 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
                 onFocus={fetchComments}
             >
                 <div className="contents sm:flex sm:items-center sm:gap-4">
-                    <DriverInitials driverInitials={`${driver.first_name[0]}${driver.last_name[0]}`} teamColor={driver.team_color} className="h-11 w-11 sm:h-12.5 sm:w-12.5" />
+                    <DriverInitials driverInitials={`${driver.drivers.first_name[0]}${driver.drivers.last_name[0]}`} teamColor={driver.team_color} className="h-11 w-11 sm:h-12.5 sm:w-12.5" />
 
                     <div className="flex flex-col min-w-0">
-                        <p className="font-condensed text-xl mt-1">{driver.first_name} {driver.last_name}</p>
+                        <p className="font-condensed text-xl mt-1">{driver.drivers.first_name} {driver.drivers.last_name}</p>
                         <div className="flex items-center gap-2">
                             <div className="h-2 w-2 rounded-full mt-0.5" style={{ backgroundColor: `#${driver.team_color}` }}></div>
                             <p className="text-xs text-muted-foreground">{driver.team_name} · #{driver.driver_number}</p>
@@ -168,12 +174,12 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
                 </div>
             )}
 
-            {modalOpen && <CommentsModal driver={driver} onClose={() => setModalOpen(false)} myPositive={myPosComments} myNegative={myNegComments} onSave={(updated) => {
+            {/* {modalOpen && <CommentsModal driver={driver} onClose={() => setModalOpen(false)} myPositive={myPosComments} myNegative={myNegComments} onSave={(updated) => {
                 setMyComments(updated)
                 setModalOpen(false)
             }}
 
-            />}
+            />} */}
 
         </div>
     )
@@ -181,10 +187,24 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
 
 function CommentColumn({ type, comments, count }: {
     type: "positive" | "negative"
-    comments: (Comment & { isYou: boolean })[]
+    comments: (CommentWithRelations & { isYou: boolean })[]
     count: number
+
 }) {
     const isPos = type === "positive"
+
+    /* 
+    const year = new Date(comment.updated_at).getFullYear();
+    const raceNameWithShortGp = comment.races?.race_name.replace("Grand Prix", "GP").trim();
+    const user = comment.profiles?.display_name;
+    */
+    const findCommentDetails = (comment: CommentWithRelations) => {
+        const year = new Date(comment.updated_at).getFullYear();
+        const raceNameWithShortGp = comment.races?.race_name.replace("Grand Prix", "GP").trim();
+        const user = comment.profiles?.display_name;
+        return { year, raceNameWithShortGp, user };
+    }
+
     return (
         <div className={`flex flex-col border-t ${isPos ? "border-r" : ""}`}>
             <div className={`flex items-center gap-2 px-4 py-2.75 border-b  text-xs font-semibold tracking-widest uppercase  ${isPos ? "text-positive" : "text-destructive"}`}>
@@ -204,9 +224,27 @@ function CommentColumn({ type, comments, count }: {
                             <div className="mb-1.5">{c.text}</div>
                             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
 
-                                {/* Placeholder for now until I changed how comments will work */}
-                                <span className="">Quatar GP · R23 -</span>
-                                {c.isYou ? <span className="text-primary bg-primary/10 px-2 py-0.5 font-semibold text-xs">You</span> : <span>John Doe</span>}
+                                {(() => {
+                                    const { year, raceNameWithShortGp, user } = findCommentDetails(c);
+                                    return (
+                                        <>
+                                            {c.isYou ?
+                                                <span className="text-primary bg-primary/10 px-2 py-0.5 font-semibold text-xs">
+                                                    You  {!raceNameWithShortGp && year && ` · ${year}`}
+                                                </span> :
+                                                <span>
+                                                    {user} {/* Show year here if no raceNameWithShortGp */}
+                                                    {!raceNameWithShortGp && year && `- ${year}`}
+                                                </span>}
+
+                                            {raceNameWithShortGp && (
+                                                <span className="">
+                                                    - {raceNameWithShortGp}  {year}
+                                                </span>
+                                            )}
+                                        </>
+                                    )
+                                })()}
 
                             </div>
                         </div>

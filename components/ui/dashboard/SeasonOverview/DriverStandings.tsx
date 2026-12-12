@@ -22,13 +22,15 @@ export default function DriverStandings({ driverStandingsPromise, driversPromise
     }
 
     const standingsListItems = driverStandings?.standings.map((standing) => {
+
+
         const driverInfo = drivers?.find(driver => driver.driver_number === standing.driver_number)
 
         return {
             position: standing.position_current,
             previous_position: standing.position_start,
             value: standing.points_current,
-            mainLabel: driverInfo ? `${driverInfo.first_name} ${driverInfo.last_name}` : `Driver ${standing.driver_number}`,
+            mainLabel: driverInfo ? `${driverInfo.drivers.first_name} ${driverInfo.drivers.last_name}` : `Driver ${standing.driver_number}`,
             hexColor: driverInfo ? `#${driverInfo.team_color}` : "#000000",
             subLabel: driverInfo ? driverInfo?.team_name : ""
         }
