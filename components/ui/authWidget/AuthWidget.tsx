@@ -32,7 +32,8 @@ export default function AuthWidget({ user, redirectTo = "/dashboard" }: AuthWidg
             <form action={() => signInWithGoogle(redirectTo)}>
                 <button
                     type="submit"
-                    className="flex items-center justify-center gap-3 w-full px-4 py-2.5 border border-white/10 hover:border-white/20 hover:bg-white/5 transition-colors rounded-md text-sm font-medium cursor-pointer"
+                    aria-label="Sign in with Google"
+                    className="flex items-center justify-center gap-3 w-10 h-10 sm:w-full sm:h-auto sm:px-4 sm:py-2.5 border border-white/10 hover:border-white/20 hover:bg-white/5 transition-colors rounded-md text-sm font-medium cursor-pointer shrink-0"
                 >
                     {/* Google SVG logo — official colors, no external dependency */}
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" className="w-5 h-5 shrink-0">
@@ -41,7 +42,7 @@ export default function AuthWidget({ user, redirectTo = "/dashboard" }: AuthWidg
                         <path fill="#FBBC05" d="M10.72 28.26A14.7 14.7 0 0 1 9.5 24c0-1.48.26-2.91.72-4.26l-7.08-5.5A23.94 23.94 0 0 0 .5 24c0 3.87.93 7.53 2.58 10.76l7.64-6.5z" />
                         <path fill="#34A853" d="M24 46.5c5.5 0 10.12-1.82 13.5-4.95l-7.18-5.57C28.6 37.5 26.4 38.5 24 38.5c-6.27 0-11.6-4.22-13.28-9.74l-7.64 6.5C6.5 43.16 14.6 46.5 24 46.5z" />
                     </svg>
-                    Sign in with Google
+                    <span className="hidden sm:inline">Sign in with Google</span>
                 </button>
             </form>
         )
