@@ -13,9 +13,7 @@ interface HeroProps {
 export default function Hero({ races }: HeroProps) {
     const currOrNextRace = getCurrOrNextRace(races)
 
-    console.log(currOrNextRace)
-
-    const d = getTrack(70);
+    const d = getTrack(63);
     //madring missing 153
 
     const round = currOrNextRace?.round || "1"

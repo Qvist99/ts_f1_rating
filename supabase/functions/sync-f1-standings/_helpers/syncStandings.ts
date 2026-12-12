@@ -1,8 +1,16 @@
 import { SupabaseClient } from "@supabase/supabase-js";
 import {
+  type ConstructorStandingFromApi,
+  type DriverStandingFromApi,
+  getRecheckInterval,
   isConstructorStandingsComplete,
   isDriverStandingsComplete,
+  normalizeConstructors,
+  normalizeDrivers,
+  sameData,
 } from "./utils.ts";
+
+const SLACK = 10 * 60 * 1000;
 
 export default async function syncStandings(
   supabase: SupabaseClient,
@@ -10,7 +18,6 @@ export default async function syncStandings(
   console.log("Syncing standings...");
 
   const now = new Date();
-  const year = now.getFullYear();
 
   const { data: races, error: racesError } = await supabase
     .from("races")
@@ -23,7 +30,6 @@ export default async function syncStandings(
     return;
   }
 
-  // Find the most recently finished point scoring session
   const completedPointSessions = (races ?? []).flatMap((race) =>
     (race.sessions as any[])
       .filter(
@@ -48,46 +54,51 @@ export default async function syncStandings(
     );
 
   const latestSessionEnd = new Date(latestPointSession.date_end);
+  // Season comes from the race, not the clock (see notes)
+  const year = latestSessionEnd.getFullYear();
 
   const [
-    { data: driverStandingsUpdate },
-    { data: constructorStandingsUpdate },
+    { data: storedDrivers },
+    { data: storedConstructors },
   ] = await Promise.all([
     supabase
       .from("driver_standings")
-      .select("updated_at")
+      .select("standings, checked_at")
       .eq("year", year)
       .maybeSingle(),
     supabase
       .from("constructor_standings")
-      .select("updated_at")
+      .select("standings, checked_at")
       .eq("year", year)
       .maybeSingle(),
   ]);
 
-  const driverStandingsUpdatedAt = driverStandingsUpdate?.updated_at
-    ? new Date(driverStandingsUpdate.updated_at)
-    : null;
+  // Decide whether to hit the API
+  if (storedDrivers && storedConstructors) {
+    // Use the older of the two so either one being stale triggers a sync
+    const lastChecked = new Date(
+      Math.min(
+        new Date(storedDrivers.checked_at).getTime(),
+        new Date(storedConstructors.checked_at).getTime(),
+      ),
+    );
 
-  const constructorStandingsUpdatedAt = constructorStandingsUpdate?.updated_at
-    ? new Date(constructorStandingsUpdate.updated_at)
-    : null;
+    if (lastChecked > latestSessionEnd) {
+      // Already checked since the race ended: are we still in the re-check window?
+      const interval = getRecheckInterval(
+        now.getTime() - latestSessionEnd.getTime(),
+      );
 
-  // Skip only if both are up to date
-  if (
-    driverStandingsUpdatedAt && driverStandingsUpdatedAt > latestSessionEnd &&
-    constructorStandingsUpdatedAt &&
-    constructorStandingsUpdatedAt > latestSessionEnd
-  ) {
-    console.log("Standings already up to date, skipping...");
-    return;
+      if (interval === null) {
+        console.log("Outside re-check window, skipping...");
+        return;
+      }
+      if (now.getTime() - lastChecked.getTime() < interval - SLACK) {
+        console.log("Checked recently, skipping...");
+        return;
+      }
+    }
   }
-
-  console.log(
-    driverStandingsUpdatedAt
-      ? "Standings outdated, syncing..."
-      : "No standings found, creating...",
-  );
 
   const meetingKey = latestRace.meeting_key;
   const sessionKey = latestPointSession.session_key;
@@ -98,74 +109,104 @@ export default async function syncStandings(
     sessionKey,
   );
 
-  const [driverStandingsResponse, constructorStandingsResponse] = await Promise
-    .all([
-      fetch(
-        `https://api.openf1.org/v1/championship_drivers?meeting_key=${meetingKey}&session_key=${sessionKey}`,
-      ),
-      fetch(
-        `https://api.openf1.org/v1/championship_teams?meeting_key=${meetingKey}&session_key=${sessionKey}`,
-      ),
-    ]);
-
-  if (!driverStandingsResponse.ok) {
-    console.error(
-      "Error fetching driver standings:",
-      driverStandingsResponse.statusText,
-    );
-    return;
-  }
-
-  if (!constructorStandingsResponse.ok) {
-    console.error(
-      "Error fetching constructor standings:",
-      constructorStandingsResponse.statusText,
-    );
-    return;
-  }
-
-  const [driverStandingsData, constructorStandingsData] = await Promise.all([
-    driverStandingsResponse.json(),
-    constructorStandingsResponse.json(),
+  const [driverRes, constructorRes] = await Promise.all([
+    fetch(
+      `https://api.openf1.org/v1/championship_drivers?meeting_key=${meetingKey}&session_key=${sessionKey}`,
+    ),
+    fetch(
+      `https://api.openf1.org/v1/championship_teams?meeting_key=${meetingKey}&session_key=${sessionKey}`,
+    ),
   ]);
 
-  if (!isDriverStandingsComplete(driverStandingsData)) {
+  if (!driverRes.ok) {
+    console.error("Error fetching driver standings:", driverRes.statusText);
+    return;
+  }
+  if (!constructorRes.ok) {
+    console.error(
+      "Error fetching constructor standings:",
+      constructorRes.statusText,
+    );
+    return;
+  }
+
+  const [driverData, constructorData] = await Promise.all([
+    driverRes.json() as Promise<DriverStandingFromApi[]>,
+    constructorRes.json() as Promise<ConstructorStandingFromApi[]>,
+  ]);
+
+  if (!isDriverStandingsComplete(driverData)) {
     console.error("Driver standings data is incomplete, skipping...");
     return;
   }
-
-  if (!isConstructorStandingsComplete(constructorStandingsData)) {
+  if (!isConstructorStandingsComplete(constructorData)) {
     console.error("Constructor standings data is incomplete, skipping...");
     return;
   }
 
-  const updatedAt = new Date().toISOString();
+  const timestamp = new Date().toISOString();
 
-  const [{ error: driverUpsertError }, { error: constructorUpsertError }] =
-    await Promise.all([
-      supabase
-        .from("driver_standings")
-        .upsert(
-          { year, standings: driverStandingsData, updated_at: updatedAt },
+  const driversChanged = !storedDrivers ||
+    !sameData(
+      normalizeDrivers(storedDrivers.standings),
+      normalizeDrivers(driverData),
+    );
+
+  const constructorsChanged = !storedConstructors ||
+    !sameData(
+      normalizeConstructors(storedConstructors.standings),
+      normalizeConstructors(constructorData),
+    );
+
+  const [{ error: driverError }, { error: constructorError }] = await Promise
+    .all([
+      driversChanged
+        ? supabase.from("driver_standings").upsert(
+          {
+            year,
+            standings: driverData,
+            updated_at: timestamp,
+            checked_at: timestamp,
+          },
           { onConflict: "year" },
-        ),
-      supabase
-        .from("constructor_standings")
-        .upsert({
-          year,
-          standings: constructorStandingsData,
-          updated_at: updatedAt,
-        }, { onConflict: "year" }),
+        )
+        : supabase
+          .from("driver_standings")
+          .update({ checked_at: timestamp })
+          .eq("year", year),
+      constructorsChanged
+        ? supabase.from("constructor_standings").upsert(
+          {
+            year,
+            standings: constructorData,
+            updated_at: timestamp,
+            checked_at: timestamp,
+          },
+          { onConflict: "year" },
+        )
+        : supabase
+          .from("constructor_standings")
+          .update({ checked_at: timestamp })
+          .eq("year", year),
     ]);
 
-  if (driverUpsertError) {
-    console.error("Error upserting driver standings:", driverUpsertError);
-  } else console.log("Driver standings synced!");
-
-  if (constructorUpsertError) {
-    console.error(
-      "Error upserting constructor standings:",
-      constructorUpsertError,
+  if (driverError) {
+    console.error("Error saving driver standings:", driverError);
+  } else {
+    console.log(
+      driversChanged
+        ? "Driver standings updated!"
+        : "Driver standings unchanged.",
     );
-  } else console.log("Constructor standings synced!");
+  }
+
+  if (constructorError) {
+    console.error("Error saving constructor standings:", constructorError);
+  } else {
+    console.log(
+      constructorsChanged
+        ? "Constructor standings updated!"
+        : "Constructor standings unchanged.",
+    );
+  }
 }

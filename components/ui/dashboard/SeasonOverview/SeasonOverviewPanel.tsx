@@ -6,21 +6,22 @@ import RaceRatings from "./RaceRatings";
 import { getLastFiveRaces, getRaceRatingStats } from "@/lib/supabase/queries/races";
 import { getDriversBySeason, getDriverStats } from "@/lib/supabase/queries/drivers"
 import { getDriverStandingsBySeason, getConstructorStandingsBySeason } from "@/lib/supabase/queries/standings"
+import { getCurrentSeason } from "@/lib/supabase/queries/season";
+
 import { connection } from "next/server";
 import StandingsListSkeleton from "./StandingsListSkeleton";
 import { Suspense } from "react";
 export default async function SeasonOverviewPanel() {
     await connection();
-    const currentYear = new Date().getFullYear()
+    const currentYear = await getCurrentSeason();
 
-    const lastFiveRacesPromise = getLastFiveRaces();
+    const lastFiveRacesPromise = getLastFiveRaces(currentYear);
 
     const driversPromise = getDriversBySeason(currentYear);
 
-    const driversStatsPromise = getDriverStats();
+    const driversStatsPromise = getDriverStats(currentYear);
 
-    const raceRatingStatsPromise = getRaceRatingStats();
-
+    const raceRatingStatsPromise = getRaceRatingStats(currentYear);
 
     const driverStandingsPromise = getDriverStandingsBySeason(currentYear);
 

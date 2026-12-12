@@ -15,22 +15,22 @@ export default function DriverCard({ driver }: DriverCardProps) {
     const driverStats = driver.driver_stats;
     const currYear = new Date().getFullYear();
     const driverInitials = `${driver.first_name[0]}${driver.last_name[0]}`;
-
+    const driverSeason = driver.driver_entries[0];
 
     return (
         <div className="py-4 px-4">
             <div className="flex gap-2 items-center">
-                <DriverInitials driverInitials={driverInitials} teamColor={driver.team_color} className="w-16 h-16" />
+                <DriverInitials driverInitials={driverInitials} teamColor={driverSeason.team_color} className="w-16 h-16" />
                 <div className="flex flex-col">
                     <h2 className="text-lg text-text-primary font-bold font-condensed">{driver.first_name} {driver.last_name}</h2>
-                    <p className="text-sm text-muted-foreground font-bold leading-none">{driver.team_name}</p>
+                    <p className="text-sm text-muted-foreground font-bold leading-none">{driverSeason.team_name}</p>
                 </div>
             </div>
             <div className="mt-2 flex gap-2">
                 <span className="px-2 py-0.5 bg-[#24282F] border border-[#3E4248] text-[#8B949E] rounded font-condensed font-semibold">
-                    #{driver.driver_number}
+                    #{driverSeason.driver_number}
                 </span>
-                <TeamTag teamName={driver.team_name} teamColor={driver.team_color} />
+                <TeamTag teamName={driverSeason.team_name} teamColor={driverSeason.team_color} />
             </div>
 
             <Line />

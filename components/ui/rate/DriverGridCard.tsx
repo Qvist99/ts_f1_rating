@@ -5,6 +5,7 @@ import { useRating } from "@/lib/hooks/useRating"
 import { upsertDriverRating } from "@/lib/supabase/actions/driverRatings"
 
 export default function DriverGridCard({ driver, race, }: { driver: DriverWithRatings, race: RaceWithRatings, }) {
+    const driverEntry = driver.driver_entries[0]
 
     const { localRating, outlineState, handleRate } = useRating({
         initialRating: driver.driver_ratings?.[0]?.rating,
@@ -29,9 +30,9 @@ export default function DriverGridCard({ driver, race, }: { driver: DriverWithRa
             <div className="flex justify-between items-start">
                 <div className="flex flex-col gap-1">
                     <span className="text-xl font-condensed">{driver.first_name} {driver.last_name}</span>
-                    <span className="text-xs text-muted-foreground">{driver.team_name}</span>
+                    <span className="text-xs text-muted-foreground">{driverEntry.team_name}</span>
                 </div>
-                <div className="w-0.75 min-h-13 rounded" style={{ background: `#${driver.team_color}` }} />
+                <div className="w-0.75 min-h-13 rounded" style={{ background: `#${driverEntry.team_color}` }} />
             </div>
 
             {/* Rating */}
