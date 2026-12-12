@@ -9,7 +9,7 @@ export default async function syncDrivers(
   meetingKeyToRaceId: Map<number, string>,
   meetingKeyToSessionKey: Map<number, number | undefined>,
 ): Promise<void> {
-  const year = new Date().getFullYear();
+  const season = new Date().getFullYear();
   console.log(`Syncing drivers for meeting ${activeMeetingKey}...`);
 
   const raceId = meetingKeyToRaceId.get(activeMeetingKey);
@@ -38,28 +38,29 @@ export default async function syncDrivers(
     return;
   }
 
-  const driversRaw = await res.json() as DriverFromAPI[];
+  const driversRaw = (await res.json()) as DriverFromAPI[];
 
-  // dedupe just in case the api for some reason returns duplicate drivers for a session
-  const uniqueDrivers = [...new Map(
-    driversRaw.map((d) => [d.driver_number, d]),
-  ).values()];
+  // dedupe just in case the api returns duplicate drivers for a session
+  const uniqueDrivers = [
+    ...new Map(driversRaw.map((d) => [d.driver_number, d])).values(),
+  ];
 
+  if (uniqueDrivers.length === 0) {
+    console.error(`No drivers returned for session ${sessionKey}`);
+    return;
+  }
+
+  // 1. Upsert the persistent driver identities
   const driversToUpsert = uniqueDrivers.map((driver) => ({
-    driver_number: driver.driver_number,
-    year,
+    acronym: driver.name_acronym,
     first_name: driver.first_name,
     last_name: driver.last_name,
-    team_name: driver.team_name,
-    team_color: driver.team_colour,
-    acronym: driver.name_acronym,
-    headshot_url: driver.headshot_url,
   }));
 
   const { data: upsertedDrivers, error: driversError } = await supabase
     .from("drivers")
-    .upsert(driversToUpsert, { onConflict: "driver_number, year" })
-    .select("id, driver_number");
+    .upsert(driversToUpsert, { onConflict: "first_name, last_name" })
+    .select("id, first_name, last_name");
 
   if (driversError || !upsertedDrivers) {
     console.error(
@@ -71,6 +72,51 @@ export default async function syncDrivers(
 
   console.log(`Drivers upserted: ${upsertedDrivers.length} rows`);
 
+  const nameKey = (first: string, last: string) => `${first} ${last}`;
+
+  const driverIdByName = new Map(
+    upsertedDrivers.map((d) => [nameKey(d.first_name, d.last_name), d.id]),
+  );
+
+  // 2. Upsert the per-season entries (number, team)
+  const entriesToUpsert = uniqueDrivers.flatMap((driver) => {
+    const driverId = driverIdByName.get(
+      nameKey(driver.first_name, driver.last_name),
+    );
+    if (!driverId) {
+      console.error(
+        `No driver id found for ${
+          nameKey(driver.first_name, driver.last_name)
+        }`,
+      );
+      return [];
+    }
+    return [
+      {
+        driver_id: driverId,
+        season,
+        driver_number: driver.driver_number,
+        team_name: driver.team_name,
+        team_color: driver.team_colour,
+      },
+    ];
+  });
+
+  const { error: entriesError } = await supabase
+    .from("driver_entries")
+    .upsert(entriesToUpsert, { onConflict: "driver_id, season" });
+
+  if (entriesError) {
+    console.error(
+      `Error upserting driver_entries for season ${season}:`,
+      entriesError,
+    );
+    return;
+  }
+
+  console.log(`driver_entries upserted: ${entriesToUpsert.length} rows`);
+
+  // 3. Rebuild race_drivers for this race
   const { error: deleteError } = await supabase
     .from("race_drivers")
     .delete()

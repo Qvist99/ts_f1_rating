@@ -2,11 +2,12 @@ import { getDriversBySeason, getDriverStats } from "@/lib/supabase/queries/drive
 import DriversList from "@/components/ui/user-comments/DriversList"
 import { getUser } from "@/lib/supabase/queries/auth";
 import { getProfileDeafult } from "@/lib/supabase/queries/profiles"
+import { getCurrentSeason } from "@/lib/supabase/queries/season";
 export default async function DriversListServer() {
     const { data: { user } } = await getUser();
     const profile = user ? await getProfileDeafult(user) : null;
 
-    const currentYear = new Date().getFullYear()
+    const currentYear = await getCurrentSeason();
 
     const { data: drivers, error: driversError } = await getDriversBySeason(currentYear);
 
@@ -15,7 +16,7 @@ export default async function DriversListServer() {
         return <div>Error loading drivers</div>;
     }
 
-    const { data: driverStats, error: driverStatsError } = await getDriverStats();
+    const { data: driverStats, error: driverStatsError } = await getDriverStats(currentYear);
 
 
     // Better empty state in the future
@@ -25,7 +26,7 @@ export default async function DriversListServer() {
     }
 
     const driversWithStats = drivers.map(driver => {
-        const stats = driverStats.find(stat => stat.driver_id === driver.id)!; // We know every driver has stats as they are created at the same time, so this is safe to do for now, but should be handled better in the future
+        const stats = driverStats.find(stat => stat.driver_id === driver.drivers.id)!; // We know every driver has stats as they are created at the same time, so this is safe to do for now, but should be handled better in the future
         return { ...driver, driver_stats: stats };
     });
 

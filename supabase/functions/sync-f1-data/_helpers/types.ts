@@ -12,6 +12,7 @@ export interface RaceFromAPI {
   circuit_short_name: string;
   circuit_image: string;
   circuit_info_url: string;
+  circuit_key: number;
   country_flag: string;
   country_name: string;
   date_start: string;

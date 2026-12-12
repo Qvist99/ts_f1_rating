@@ -7,8 +7,8 @@ import { useEffect, useState } from "react";
 function CountdownBox({ value, label }: { value: number; label: string }) {
     return (
         <div className="w-7.5 h-full  flex flex-col items-center justify-center font-condensed">
-            <span className="text-2xl font-bold ">{value}</span>
-            <span className="text-sm text-text-muted font-bold">{label}</span>
+            <span className="text-xl sm:text-2xl font-bold ">{value}</span>
+            <span className="text-sm sm:text-sm text-muted-foreground font-bold">{label}</span>
         </div>
     );
 }

@@ -1,38 +1,36 @@
 "use client"
+
 import { Races } from "@/lib/types"
 import { useEffect, useRef } from 'react'
+import { getCurrOrNextRace } from '@/lib/races/getCurrOrNextRace'
 import SectionLabel from "./SectionLabel"
 
 interface ScheduleProps {
     races: Races[] | null
+    season: number
 }
 
-export default function Schedule({ races }: ScheduleProps) {
+type RaceStatus = 'live' | 'rating' | 'upcoming' | 'done'
+
+const STATUS_LABEL: Record<RaceStatus, string> = {
+    live: ' · Live',
+    rating: ' · Rating open',
+    upcoming: ' · Next',
+    done: '',
+}
+
+
+
+export default function Schedule({ races, season }: ScheduleProps) {
     if (!races) return null
 
     const now = new Date()
+
+
     const containerRef = useRef<HTMLDivElement>(null)
     const highlightRef = useRef<HTMLDivElement>(null)
 
-
-    const mappedRaces = races.map((race) => {
-        const dateStart = new Date(race.date_start)
-        const dateEnd = new Date(race.date_end)
-        return {
-            round: race.round,
-            name: race.race_name,
-            date: `${dateStart.toLocaleString('en-US', { month: 'short', day: 'numeric' })} – ${dateEnd.toLocaleString('en-US', { month: 'short', day: 'numeric' })}`,
-            dateStart,
-            dateEnd,
-            done: dateEnd < now,
-            current: dateStart <= now && dateEnd >= now,
-        }
-    })
-
-    const hasCurrentRace = mappedRaces.some((r) => r.current)
-    const latestRound = !hasCurrentRace
-        ? mappedRaces.filter((r) => r.done).at(-1)?.round
-        : null
+    const current = getCurrOrNextRace(races ?? null)
 
     useEffect(() => {
         const container = containerRef.current
@@ -44,34 +42,39 @@ export default function Schedule({ races }: ScheduleProps) {
     }, [])
 
     return (
-        <section id="schedule" className="py-16 border-t border-card-border -mx-10 px-10">
-            <SectionLabel>2026 Calendar</SectionLabel>
+        <section id="schedule" className="py-16 border-t px-gutter-landing">
+            <SectionLabel>{season} Calendar</SectionLabel>
             <h2 className="font-condensed font-extrabold text-[clamp(1.6rem,2.5vw,2.4rem)] uppercase tracking-[-0.01em] leading-none">
                 Race schedule
             </h2>
 
             <div ref={containerRef} className="flex gap-3.5 mt-8 overflow-x-auto pb-3 scrollbar-thin scrollbar-color-[rgba(255,255,255,0.08)_transparent]">
-                {mappedRaces.map((race) => {
-                    const isLatest = race.round === latestRound
-                    const highlight = race.current || isLatest
+                {races.map((race) => {
+                    const highlighted = race.round === current?.round
+                    const status = getRaceStatus(race, now)
+
                     return (
                         <div
                             key={race.round}
-                            ref={highlight ? highlightRef : null}
+                            ref={highlighted ? highlightRef : null}
                             className={`shrink-0 min-w-41.25 rounded-lg px-4.5 py-3.5 border transition-colors
-                                ${highlight
-                                    ? 'border-[#e8002d] bg-[#e8002d]/5'
-                                    : race.done
-                                        ? 'border-card-border bg-[#111113] opacity-50'
-                                        : 'border-card-border bg-[#111113] hover:border-white/15'
+                                ${highlighted
+                                    ? 'border-primary bg-accent'
+                                    : status === 'done'
+                                        ? 'border-card-border bg-card opacity-50'
+                                        : 'border-card-border bg-card hover:border-white/15'
                                 }`}
                         >
                             <div className={`font-condensed text-[0.67rem] font-semibold tracking-widest uppercase mb-1
-                                ${highlight ? 'text-[#e8002d]' : 'text-[#555]'}`}>
-                                Round {race.round}{race.current ? ' · Live' : isLatest ? ' · Latest' : ''}
+                                ${highlighted ? 'text-primary' : 'text-muted-foreground'}`}>
+                                Round {race.round}{highlighted ? STATUS_LABEL[status] : ''}
                             </div>
-                            <div className="font-condensed text-[0.95rem] font-bold uppercase tracking-[0.04em] mb-0.5">{race.name}</div>
-                            <div className="text-[0.73rem] text-[#555] font-light">{race.date}</div>
+                            <div className="font-condensed text-[0.95rem] font-bold uppercase tracking-[0.04em] mb-0.5">
+                                {race.race_name}
+                            </div>
+                            <div className="text-[0.73rem] text-muted-foreground font-light">
+                                {formatDate(race.date_start)} – {formatDate(race.date_end)}
+                            </div>
                         </div>
                     )
                 })}
@@ -79,3 +82,18 @@ export default function Schedule({ races }: ScheduleProps) {
         </section>
     )
 }
+
+function getRaceStatus(race: Races, now: Date): RaceStatus {
+    const start = new Date(race.date_start)
+    const end = new Date(race.date_end)
+    const ratingEnd = new Date(end)
+    ratingEnd.setDate(ratingEnd.getDate() + 2)
+
+    if (start > now) return 'upcoming'
+    if (end >= now) return 'live'
+    if (ratingEnd >= now) return 'rating'
+    return 'done'
+}
+
+const formatDate = (d: string) =>
+    new Date(d).toLocaleString('en-US', { month: 'short', day: 'numeric' })

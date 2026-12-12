@@ -12,13 +12,13 @@ export function RatingButtons({
 
     const ratingDisplay = (
         <span
-            className={`text-[28px] font-medium leading-none shrink-0 ${value ? 'text-text-primary' : 'text-[#3E4248]'
+            className={`text-3xl font-medium leading-none shrink-0 ${value ? 'text-text-primary' : ''
                 }`}
         >
             {value ? (
                 <>
                     {value}
-                    <span className="text-[15px] text-[#3E4248] font-normal">
+                    <span className="text-base leading-none text-muted-foreground font-normal">
                         /10
                     </span>
                 </>
@@ -29,15 +29,15 @@ export function RatingButtons({
     )
 
     const buttonGrid = (
-        <div className="grid grid-cols-10 gap-1 flex-1">
+        <div className="grid grid-cols-5 sm:grid-cols-10 gap-1 flex-1">
             {Array.from({ length: 10 }, (_, i) => i + 1).map(n => (
                 <button
                     key={n}
                     onClick={() => onChange(n)}
-                    className={`py-2 rounded text-[13px] font-medium transition-colors duration-100 cursor-pointer
+                    className={`py-2 rounded text-sm font-medium transition-colors duration-100 cursor-pointer
                         ${value === n
-                            ? 'bg-[#e10600] text-white border border-[#e10600]'
-                            : 'bg-[#181c28] border border-card-border text-[#3E4248] hover:text-[#a1a1aa] hover:border-[#3E4248]'
+                            ? 'bg-primary text-background border border-primary'
+                            : 'bg-background border border-card-border text-muted-foreground hover:text-foreground hover:border-muted-foreground'
                         }`}
                 >
                     {n}
@@ -50,7 +50,7 @@ export function RatingButtons({
         return (
             <div className="flex flex-col gap-2">
                 <div className="flex justify-between items-end">
-                    <span className="text-xs text-[#3E4248]">
+                    <span className="text-xs text-muted-foreground">
                         Your rating
                     </span>
 

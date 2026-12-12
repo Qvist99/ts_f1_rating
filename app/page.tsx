@@ -3,41 +3,46 @@ import Navbar from '@/components/ui/landingPage/Navbar'
 import Hero from '@/components/ui/landingPage/Hero'
 import FanOpinion from '@/components/ui/landingPage/FanOpinion'
 import Schedule from '@/components/ui/landingPage/Schedule'
+import DataShowcase from '@/components/ui/landingPage/DataShowcase'
 import Footer from '@/components/ui/landingPage/Footer'
-import { getRacesBySeason } from "@/lib/supabase/queries/races"
-import { getDriversBySeason } from "@/lib/supabase/queries/drivers"
-import { getDriverStandingsBySeason, getConstructorStandingsBySeason } from "@/lib/supabase/queries/standings"
+import { getRacesBySeason, getNextRace } from "@/lib/supabase/queries/races"
 import { connection } from "next/server";
+import { getLatestRaceSeason } from "@/lib/supabase/queries/season"
+
 
 async function LandingPage() {
   await connection();
   const currYear = new Date().getFullYear()
+  const activeSeason = await getLatestRaceSeason()
+  const currentSeason = activeSeason || new Date().getFullYear()
 
-  const startOfYear = new Date(currYear, 0, 1).toISOString()
-  const endOfYear = new Date(currYear, 11, 31).toISOString()
+  const startOfYear = new Date(currentSeason, 0, 1).toISOString()
+  const endOfYear = new Date(currentSeason, 11, 31).toISOString()
 
-
-  const [
-    { data: drivers },
-    { data: races },
-    { data: driverStandings },
-    { data: constructorStandings },
-  ] = await Promise.all([
-    getDriversBySeason(currYear),
+  const [{ data: races, error: racesError }, { data: nextRace, error: nextRaceError }] = await Promise.all([
     getRacesBySeason(startOfYear, endOfYear),
-    getDriverStandingsBySeason(currYear),
-    getConstructorStandingsBySeason(currYear),
-  ]);
+    getNextRace()
+  ])
+
+  //Dont need to do anything with these errors beyond logging them
+  if (racesError) {
+    console.error("Error fetching races:", racesError);
+  }
+  if (nextRaceError) {
+    console.error("Error fetching next race:", nextRaceError);
+  }
+
 
 
   return (
     <main
-      className="-mx-36 px-10 min-h-screen max-h-screen overflow-y-scroll scroll-smooth"
+      className="h-dvh overflow-y-scroll scroll-smooth"
     >
       <Navbar />
-      <Hero currYear={currYear} drivers={drivers} races={races} driverStandings={driverStandings} constructorStandings={constructorStandings} />
-      <Schedule races={races} />
+      <Hero nextRace={nextRace} />
       <FanOpinion races={races} />
+      <Schedule races={races} season={currentSeason} />
+      <DataShowcase />
       <Footer currYear={currYear} />
     </main>
   )

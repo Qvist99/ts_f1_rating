@@ -1,16 +1,13 @@
 import Link from "next/link"
 import { RaceWithRatings } from "@/lib/types"
 import SavingState from "./SavingState"
+import { ChevronLeft } from "lucide-react"
 
 
 export default function Header({ raceWithRatings }: { raceWithRatings: RaceWithRatings }) {
-
-    const sessions = raceWithRatings.sessions
-
     return (
-        <div className="flex flex-col border-b border-card-border -mx-36 px-36">
+        <div className="flex flex-col border-b bg-card px-gutter">
             <TopBar raceWithRatings={raceWithRatings} />
-            <BottomBar sessions={sessions} />
         </div>
     )
 }
@@ -26,16 +23,20 @@ function findLatestSession(sessions: RaceWithRatings["sessions"], now: Date) {
 
 function TopBar({ raceWithRatings }: { raceWithRatings: RaceWithRatings }) {
     return (
-        <div className="h-14 flex justify-between items-center border-b-2 border-card-border -mx-36 px-36 bg-card-bg">
+        <div className="h-14 flex justify-between items-center">
 
-            <div className="flex gap-4 items-center">
-                <Link href="/dashboard" className="text-text-muted border-2 border-card-border px-2 rounded hover:bg-card-border">Back</Link>
-                <p className="font-condensed">Rate Drivers</p>
+            <div className="flex gap-4 items-center h-full">
+                <Link href="/dashboard" className="flex items-center text-sm text-muted-foreground px-2 rounded hover:text-primary">
+                    <ChevronLeft className="w-4 h-4 inline-block mr-1" />
+                    Back
+                </Link>
+                <Seperator />
+                <h2 className="font-condensed text-xl sm:text-2xl">Rate Round</h2>
             </div>
 
-            <div className="flex gap-4 items-center">
+            <div className="flex gap-4 items-baseline">
                 <SavingState />
-                <p className="font-condensed text-sm">
+                <p className="font-condensed hidden sm:block">
                     {raceWithRatings.race_name} - Round {raceWithRatings.round}
                 </p>
 
@@ -45,6 +46,7 @@ function TopBar({ raceWithRatings }: { raceWithRatings: RaceWithRatings }) {
 }
 
 
+//Keep for now might do something with this in the future
 function BottomBar({ sessions }: { sessions: RaceWithRatings["sessions"] }) {
     const now = new Date()
 
@@ -93,5 +95,12 @@ function BottomBar({ sessions }: { sessions: RaceWithRatings["sessions"] }) {
                 </div>
             </div>
         </div>
+    )
+}
+
+//Another seperator has hit the codebase xdd
+function Seperator() {
+    return (
+        <div className="h-[80%] w-px bg-border" />
     )
 }

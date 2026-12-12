@@ -66,6 +66,7 @@ export default async function syncRaces(
     await throttle();
 
     const sessions = await fetchSessions(race.meeting_key);
+    const season = new Date(race.date_start).getFullYear();
 
     racesToUpsert.push({
       meeting_key: race.meeting_key,
@@ -81,6 +82,8 @@ export default async function syncRaces(
       race_location: race.location,
       race_official_name: race.meeting_official_name,
       sessions,
+      circuit_key: race.circuit_key,
+      season: season,
     });
   }
 

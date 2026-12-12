@@ -10,12 +10,12 @@ interface WeatherAtTrackProps {
     sessions: RaceSession[]
 }
 
+const sharedCss = "flex flex-col w-full md:pl-3.5 pr-0"
 
 export default function WeatherAtTrack({ sessions }: WeatherAtTrackProps) {
     const [weatherData, setWeatherData] = useState<WeatherDataFromApi | null>(null);
     const [loading, setLoading] = useState(true);
 
-    const sharedCss = "flex flex-col w-full pl-3.5 pr-0"
     useEffect(() => {
         const fetchWeather = async () => {
             const session = getSessionWithBuffer(sessions, 10)
@@ -57,9 +57,9 @@ export default function WeatherAtTrack({ sessions }: WeatherAtTrackProps) {
 
     return (
         <div className={`${sharedCss} gap-0.5`}>
-            <h2 className="text-text-muted font-bold">Conditions</h2>
+            <h2 className="text-muted-foreground font-bold">Conditions</h2>
             <div className="flex flex-col gap-2 h-full">
-                <div className="grid grid-cols-2 gap-1 h-full">
+                <div className="grid grid-cols-2 gap-1 h-40 md:h-full">
                     {reformatedWeatherData.map(({ label, value, suffix }, index) => (
                         <WeatherCard key={index} label={label} suffix={suffix} value={value} />
                     )
@@ -76,9 +76,9 @@ export default function WeatherAtTrack({ sessions }: WeatherAtTrackProps) {
 
 function WeatherCard({ label, suffix, value }: { label: string; suffix: string; value: string | number }) {
     return (
-        <div className="flex flex-col justify-center items-center bg-card-bg border border-card-border rounded w-full font-condensed">
-            <p className="text-lg font-bold text-text-primary">{value}{suffix}</p>
-            <p className="text-sm font-bold text-text-muted">{label}</p>
+        <div className="flex flex-col justify-center items-center border rounded w-full font-condensed">
+            <p className="text-lg font-bold">{value}{suffix}</p>
+            <p className="text-sm font-bold text-muted-foreground">{label}</p>
         </div>
     )
 
@@ -93,16 +93,16 @@ function getWindDirection(degree: number) {
 
 function WeatherNotAvailable() {
     return (
-        <div className="flex flex-col w-full pl-3.5 pr-0 justify-center items-center text-center">
+        <div className={`${sharedCss} justify-center items-center text-center max-w-80 mx-auto md:max-w-full md:mx-0 py-10 md:py-0`}>
             <CloudOff size={32} className=" mb-2" />
-            <p className="text-sm text-text-muted">Weather data will be available closer to the session start time.</p>
+            <p className="text-sm text-muted-foreground">Weather data will be available closer to the session start time.</p>
         </div>
     )
 }
 
 function LoadingState() {
     return (
-        <div className="flex flex-col w-full pl-3.5 pr-0 justify-center items-center text-center">
+        <div className={`${sharedCss} justify-center items-center text-center py-17 md:py-0`}>
             <Spinner />
         </div>
     )

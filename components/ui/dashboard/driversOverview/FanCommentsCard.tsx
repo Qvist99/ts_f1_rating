@@ -1,8 +1,6 @@
-import Slider from "@/components/ui/Slider"
+import Slider from "@/components/ui/dashboard/Slider"
 import { DriverWithCommentsAndStats } from "@/lib/types"
-import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { shuffleArray } from "@/lib/utils";
-
 
 interface FanCommentsCardProps {
     driver: DriverWithCommentsAndStats & {
@@ -34,22 +32,27 @@ export default function FanCommentsCard({ driver }: FanCommentsCardProps) {
         slidePages.push(randomizedComments.slice(i, i + commentsPerSlide));
     }
 
+    const SLOT = 'grid-rows-[repeat(3,5.5rem)]'
 
     return (
-        <div className="py-2 px-4 flex flex-col h-full gap-2">
-            <div>
-                <p className="text-text-muted font-bold text-lg">Fan Comments</p>
-            </div>
+        <div className="flex h-full flex-col gap-2 px-4 py-4">
+            <p className="shrink-0 font-condensed text-xl">Fan Comments</p>
 
-            <div className="h-full">
+            <div className="min-h-0 flex-1">
                 <Slider
-                    pages={slidePages.map((comments, index) => (
-                        <div key={index} className="flex flex-col gap-2 ">
-                            {comments.map((c, idx) => (
-                                <Comment key={idx} comment={c.comment.text} type={c.type} />
-                            ))}
+                    pages={(slidePages.length ? slidePages : [[]]).map((comments, index) => (
+                        <div key={index} className={`grid content-start gap-2 ${SLOT}`}>
+                            {comments.length === 0 ? (
+                                <p className="row-span-3 py-6 text-center text-sm text-muted-foreground">
+                                    No comments yet
+                                </p>
+                            ) : (
+                                comments.map((c, idx) => (
+                                    <Comment key={idx} comment={c.comment} />
+                                ))
+                            )}
                         </div>
-                    ))} action={{ label: "Have Your Say", href: `/dashboard/user-comments` }}
+                    ))}
                 />
             </div>
         </div>
@@ -58,27 +61,39 @@ export default function FanCommentsCard({ driver }: FanCommentsCardProps) {
 
 
 
-function Comment({ comment, type }: { comment: string; type: "positive" | "negative" }) {
-    const bgHex = type === "positive" ? "#192825" : "#271F25";
-    const leftBorderHex = type === "positive" ? "#3FB950" : "#F85149";
-    const labelHex = type === "positive" ? "#38B950" : "#D62F25";
+function Comment({ comment }: {
+    comment: {
+        text: string;
+        type: "positive" | "negative";
+        updated_at: string;
+        profiles: { display_name: string | null } | null;
+        races: { race_name: string } | null;
+    };
+}) {
+    const alternateHex = comment.type === "positive" ? "#19f58c" : "#ff4d5e";
+    const year = new Date(comment.updated_at).getFullYear();
+    const raceNameWithShortGp = comment.races?.race_name.replace("Grand Prix", "GP").trim();
 
     return (
-        <div className="border-l-4 min-h-20 max-h-27 px-2 py-1" style={{ borderColor: leftBorderHex, backgroundColor: bgHex }} >
-            <div className="flex gap-2 items-center font-condensed font-bold" style={{ color: labelHex }}>
-                {type === "positive" ?
-                    <>
-                        <ThumbsUp color={labelHex} size={16} />
-                        <p>Positive</p>
-                    </>
-                    :
-                    <>
-                        <ThumbsDown color={labelHex} size={16} />
-                        <p>Negative</p>
-                    </>
-                }
+        <div className="flex flex-col justify-between border-l-4 min-h-20 max-h-27 px-2 py-1 bg-accent" style={{ borderColor: alternateHex }} >
+            <div>
+
+                <div className="flex gap-2 items-center text-xs" style={{ color: alternateHex }}>
+                    {comment.type === "positive" ?
+                        <>
+                            <p>Positive</p>
+                        </>
+                        :
+                        <>
+                            <p>Negative</p>
+                        </>
+                    }
+                </div>
+                {/* Replace title in future with actual tooltip */}
+                <p className="text-xs text-text-primary font-medium line-clamp-2" title={comment.text}>{comment.text}</p>
             </div>
-            <p className="text-sm text-text-primary font-medium ml-2">"{comment}"</p>
+
+            <p className="text-xs text-muted-foreground">{comment.profiles?.display_name || "Unknown User"} - {raceNameWithShortGp ?? ""} {year}</p>
         </div>
     )
 }

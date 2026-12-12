@@ -1,37 +1,35 @@
 "use server";
 import { getAuthenticatedUser } from "@/lib/supabase/queries/auth";
 import { DriverComments } from "@/lib/types";
-export async function insertDriverComment(
+
+export async function saveDriverComment(
     driverId: string,
+    raceId: string,
     type: "positive" | "negative",
     text: string,
 ) {
-    const { supabase } = await getAuthenticatedUser();
+    const { supabase, user } = await getAuthenticatedUser();
 
-    return supabase
-        .from("driver_comments")
-        .insert({ driver_id: driverId, type, text })
-        .select()
-        .single();
-}
+    if (!text) {
+        return supabase
+            .from("driver_comments")
+            .delete()
+            .match({
+                user_id: user.id,
+                race_id: raceId,
+                driver_id: driverId,
+                type,
+            });
+    }
 
-export async function updateDriverComment(
-    commentId: string,
-    updates: Partial<DriverComments>,
-) {
-    const { supabase } = await getAuthenticatedUser();
-
-    return supabase
-        .from("driver_comments")
-        .update(updates)
-        .eq("id", commentId);
-}
-
-export async function deleteDriverComment(commentId: string) {
-    const { supabase } = await getAuthenticatedUser();
-
-    return supabase
-        .from("driver_comments")
-        .delete()
-        .eq("id", commentId);
+    return supabase.from("driver_comments").upsert(
+        {
+            user_id: user.id,
+            race_id: raceId,
+            driver_id: driverId,
+            type,
+            text: text,
+        },
+        { onConflict: "user_id, race_id, driver_id, type" },
+    );
 }

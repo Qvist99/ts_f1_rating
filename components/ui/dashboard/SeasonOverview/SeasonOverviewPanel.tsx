@@ -1,4 +1,4 @@
-import Tabs from "../../Tabs";
+import Tabs from "@/components/ui/dashboard/Tabs";
 import DriverStandings from "./DriverStandings";
 import ConstructorStandings from "./ConstructorStandings";
 import DriverRatings from "./DriverRatings";
@@ -6,28 +6,29 @@ import RaceRatings from "./RaceRatings";
 import { getLastFiveRaces, getRaceRatingStats } from "@/lib/supabase/queries/races";
 import { getDriversBySeason, getDriverStats } from "@/lib/supabase/queries/drivers"
 import { getDriverStandingsBySeason, getConstructorStandingsBySeason } from "@/lib/supabase/queries/standings"
+import { getCurrentSeason } from "@/lib/supabase/queries/season";
+
 import { connection } from "next/server";
 import StandingsListSkeleton from "./StandingsListSkeleton";
 import { Suspense } from "react";
 export default async function SeasonOverviewPanel() {
     await connection();
-    const currentYear = new Date().getFullYear()
+    const currentYear = await getCurrentSeason();
 
-    const lastFiveRacesPromise = getLastFiveRaces();
+    const lastFiveRacesPromise = getLastFiveRaces(currentYear);
 
     const driversPromise = getDriversBySeason(currentYear);
 
-    const driversStatsPromise = getDriverStats();
+    const driversStatsPromise = getDriverStats(currentYear);
 
-    const raceRatingStatsPromise = getRaceRatingStats();
-
+    const raceRatingStatsPromise = getRaceRatingStats(currentYear);
 
     const driverStandingsPromise = getDriverStandingsBySeason(currentYear);
 
     const constructorStandingsPromise = getConstructorStandingsBySeason(currentYear);
 
     return (
-        <div className="h-full overflow-hidden">
+        <div className="md:h-full overflow-hidden">
             <Tabs
                 tabs={[
                     {
@@ -40,8 +41,8 @@ export default async function SeasonOverviewPanel() {
                         )
                     },
                     {
-                        id: "Constructors",
-                        label: "Constructors",
+                        id: "Teams",
+                        label: "Teams",
                         content: (
                             <Suspense fallback={<StandingsListSkeleton rows={12} showDelta />}>
                                 <ConstructorStandings constructorStandingsPromise={constructorStandingsPromise} driversPromise={driversPromise} />

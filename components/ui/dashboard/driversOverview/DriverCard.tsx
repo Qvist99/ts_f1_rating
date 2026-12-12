@@ -1,5 +1,5 @@
 import { DriverWithCommentsAndStats } from "@/lib/types"
-import DriverHeadshotImage from "@/components/ui/DriverHeadshotImage"
+import { DriverInitials } from "@/components/ui/DriverInitials"
 
 interface DriverCardProps {
     driver: DriverWithCommentsAndStats & {
@@ -14,29 +14,29 @@ interface DriverCardProps {
 export default function DriverCard({ driver }: DriverCardProps) {
     const driverStats = driver.driver_stats;
     const currYear = new Date().getFullYear();
+    const driverInitials = `${driver.first_name[0]}${driver.last_name[0]}`;
+    const driverSeason = driver.driver_entries[0];
 
     return (
-        <div className="py-2 px-4">
+        <div className="py-4 px-4">
             <div className="flex gap-2 items-center">
-                <div className="rounded-full overflow-hidden border-2 border-[#aaabac55] ">
-                    <DriverHeadshotImage headshotUrl={driver.headshot_url} alt={`${driver.first_name} ${driver.last_name}`} width={75} height={75} />
-                </div>
+                <DriverInitials driverInitials={driverInitials} teamColor={driverSeason.team_color} className="w-16 h-16" />
                 <div className="flex flex-col">
                     <h2 className="text-lg text-text-primary font-bold font-condensed">{driver.first_name} {driver.last_name}</h2>
-                    <p className="text-sm text-text-muted font-bold leading-none">{driver.team_name}</p>
+                    <p className="text-sm text-muted-foreground font-bold leading-none">{driverSeason.team_name}</p>
                 </div>
             </div>
             <div className="mt-2 flex gap-2">
                 <span className="px-2 py-0.5 bg-[#24282F] border border-[#3E4248] text-[#8B949E] rounded font-condensed font-semibold">
-                    #{driver.driver_number}
+                    #{driverSeason.driver_number}
                 </span>
-                <TeamTag teamName={driver.team_name} teamColor={driver.team_color} />
+                <TeamTag teamName={driverSeason.team_name} teamColor={driverSeason.team_color} />
             </div>
 
             <Line />
 
             <div className="mt-2 flex flex-col gap-1">
-                <p className="text-text-muted font-semibold text-sm font-condensed">AVG. RATING - {currYear}</p>
+                <p className="text-muted-foreground text-xs">Average rating - {currYear}</p>
                 <RatingBar rating={driverStats.avg_rating_season || 0} ratingAmount={driverStats.total_ratings || 0} />
             </div>
 
@@ -82,7 +82,7 @@ function getContrastingTextColor(hexColor: string): string {
 
 function Line() {
     return (
-        <div className="w-full h-px bg-card-border mt-3 " />
+        <div className="w-full h-px bg-border mt-3 " />
     )
 }
 
@@ -95,14 +95,14 @@ function RatingBar({ rating, ratingAmount }: { rating: number, ratingAmount: num
     return (
         <div>
             <div className="flex gap-1 font-condensed items-end">
-                <h2 className="text-text-primary text-4xl font-bold">{ratingFormatted}</h2>
-                <span className="text-text-muted text-2xl">/</span>
-                <p className="text-text-muted font-bold">10</p>
+                <h2 className="text-text-primary text-[44px] font-bold leading-none">{ratingFormatted}</h2>
+                <span className="text-muted-foreground font-bold text-lg">/</span>
+                <p className="text-muted-foreground font-bold text-lg">10</p>
             </div>
             <div className="w-full h-1 bg-[#3E4248] rounded mt-2">
-                <div className="h-full rounded bg-[#E3B341]" style={{ width: `${percentage}%` }} />
+                <div className="h-full rounded bg-primary" style={{ width: `${percentage}%` }} />
             </div>
-            <span className="text-text-muted text-sm font-semibold font-condensed">Based on {ratingAmount} ratings</span>
+            <span className="text-muted-foreground text-sm font-semibold font-condensed">Based on {ratingAmount} ratings</span>
         </div>
     )
 
@@ -118,16 +118,16 @@ function BestRace({ raceName, rating, round, date }: { raceName: string, rating:
     const ratingFormatted = rating === 10 ? "10" : rating.toFixed(1);
 
     return (
-        <div className="flex justify-between">
+        <div className="flex justify-between items-center">
             <div className="flex flex-col">
-                <p className="text-sm text-text-muted font-semibold font-condensed ">Best Race</p>
-                <p className="font-condensed font-bold text-text-primary text-lg leading-none">{raceName}</p>
-                <p className="text-sm text-text-muted leading-none ">Round {round} - {month} {year}</p>
+                <p className="text-xs text-muted-foreground ">Best Race</p>
+                <p className="font-condensed font-bold text-text-primary text-xl leading-none">{raceName}</p>
+                <p className="text-xs text-muted-foreground leading-5">Round {round} - {month} {year}</p>
             </div>
 
             <div className="flex flex-col font-condensed font-bold tabular-nums">
-                <span className="text-[#E3B341] text-2xl">{ratingFormatted}</span>
-                <span className="text-text-muted text-lg leading-none">/10</span>
+                <span className="text-primary text-2xl">{ratingFormatted}</span>
+                <span className="text-muted-foreground text-lg leading-none">/10</span>
             </div>
         </div>
     )
