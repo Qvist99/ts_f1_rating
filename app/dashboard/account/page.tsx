@@ -1,12 +1,10 @@
-import AccountNavbar from "@/components/ui/account/AccountNavbar"
+import AccountNavbar from "@/components/account/AccountNavbar"
 import AccountPageServer from "./_components/AccountPageServer"
 import { Suspense } from "react"
-import AccountPageSkeleton from "@/components/ui/AccountPageSkeleton"
+import AccountPageSkeleton from "@/components/account/AccountPageSkeleton"
 
 
 export default function Page() {
-
-
     return (
         <div className="flex flex-col gap-12">
             <AccountNavbar />
