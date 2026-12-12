@@ -1,4 +1,4 @@
-import LoginDialog from '@/components/ui/LoginDialog'
+import { LoginDialog } from '@/components/LoginDialog'
 
 export default function ProtectedLayout({
   children,

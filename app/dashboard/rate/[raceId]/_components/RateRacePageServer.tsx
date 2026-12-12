@@ -1,6 +1,6 @@
 import { RatingStoreProvider } from "@/components/providers/RatingsProvider"
-import Header from "@/components/ui/rate/Header"
-import DriverGrid from "@/components/ui/rate/DriverGrid"
+import Header from "@/components/rate/Header"
+import DriverGrid from "@/components/rate/DriverGrid"
 import { redirect } from "next/navigation"
 import { getRaceWithRatings } from "@/lib/supabase/queries/races"
 import { getDriversWithRatingsAndCommentsForRace } from "@/lib/supabase/queries/drivers"
