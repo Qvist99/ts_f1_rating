@@ -17,6 +17,7 @@ function makeSession(overrides: Partial<RaceSession> = {}): RaceSession {
 function makeRace(overrides: Partial<Races> = {}): Races {
     return {
         circuit_image_url: "https://example.com/circuit.jpg",
+        circuit_key: 63,
         circuit_name: "Test Circuit",
         country_flag_url: "https://example.com/flag.png",
         country_name: "Testland",
@@ -30,6 +31,7 @@ function makeRace(overrides: Partial<Races> = {}): Races {
         race_official_name: "Formula 1 Test Grand Prix 2025",
         round: 1,
         sessions: [makeSession()],
+        season: 2025,
         ...overrides,
     };
 }

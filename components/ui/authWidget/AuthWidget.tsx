@@ -65,7 +65,6 @@ export default function AuthWidget({ user, redirectTo = "/dashboard" }: AuthWidg
 
                         <DropdownMenuLabel>
                             <p className="text-sm font-bold text-white">{user.display_name}</p>
-                            <p className="text-xs text-muted-foreground">{user.email}</p>
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
 
@@ -88,7 +87,7 @@ export default function AuthWidget({ user, redirectTo = "/dashboard" }: AuthWidg
 
                     <DropdownMenuGroup>
                         <DropdownMenuItem className="cursor-pointer">
-                            <Link href="/dashboard/account" className="flex gap-2 items-center">
+                            <Link href="/dashboard/account" className="flex gap-2 items-center w-full">
                                 <User className="w-4 h-4" />
                                 Account
                             </Link>
