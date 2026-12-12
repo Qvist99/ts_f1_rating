@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRatingStore } from "@/components/providers/RatingsProvider";
-type OutlineState = "idle" | "updating" | "saving" | "saved" | "error";
+export type OutlineState = "idle" | "updating" | "saving" | "saved" | "error";
 
 export function useRating({ initialRating, onSave, type }: {
     initialRating?: number;

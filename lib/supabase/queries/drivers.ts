@@ -47,7 +47,7 @@ export async function getDriversWithStatsByIds(driverIds: string[]) {
         .in("driver_id", driverIds);
 }
 
-export async function getDriversWithRatingsForRace(
+export async function getDriversWithRatingsAndCommentsForRace(
     raceId: string,
     userId: string,
     season: number,
@@ -61,7 +61,10 @@ export async function getDriversWithRatingsForRace(
         drivers!inner(
             *,
             driver_entries!inner(*),
-            driver_ratings!left(*)
+            driver_ratings!left(*),
+            driver_comments!left(
+                text, type
+            )
         )`,
         )
         .eq("race_id", raceId)

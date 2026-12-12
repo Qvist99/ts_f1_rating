@@ -92,9 +92,10 @@ export type DriverWithCommentsAndStats = Drivers & {
     driver_stats: DriverStats;
 };
 
-export type DriverWithRatings = Drivers & {
+export type DriverWithRatingsAndComments = Drivers & {
     driver_entries: DriverEntries[];
     driver_ratings: DriverRatings[];
+    driver_comments: Pick<DriverComments, "text" | "type">[];
 };
 
 export type RaceWithRatings = Races & {
