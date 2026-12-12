@@ -19,7 +19,7 @@ export async function DashboardNavbar({ children }: DashboardNavbarProps) {
 
             <div className="flex items-center gap-2">
                 <Link
-                    href="/dashboard/user-comments"
+                    href="/dashboard/drivers"
                     className="flex items-center gap-2 text-sm font-medium border px-3 py-2 rounded-md bg-accent hover:border-primary transition-colors duration-150"
                 >
                     Drivers

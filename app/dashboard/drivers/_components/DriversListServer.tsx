@@ -1,5 +1,5 @@
 import { getDriversBySeason, getDriverStats } from "@/lib/supabase/queries/drivers"
-import DriversList from "@/components/ui/user-comments/DriversList"
+import DriversList from "@/components/drivers/DriversList"
 import { getUser } from "@/lib/supabase/queries/auth";
 import { getProfileDeafult } from "@/lib/supabase/queries/profiles"
 import { getCurrentSeason } from "@/lib/supabase/queries/season";

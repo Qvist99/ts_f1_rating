@@ -113,7 +113,7 @@ function EndOfSeason({ season }: { season: number }) {
             </div>
 
             <Link
-                href="/dashboard/user-comments"
+                href="/dashboard/drivers"
                 className="inline-flex min-h-11 items-center gap-2 text-sm text-primary hover:underline"
             >
                 Browse driver ratings

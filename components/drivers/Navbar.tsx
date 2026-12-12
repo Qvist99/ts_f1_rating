@@ -18,7 +18,7 @@ export default async function Navbar({ children }: NavbarProps) {
                     Back
                 </Link>
                 <Seperator />
-                <p className="font-condensed text-2xl">Fan Comments</p>
+                <p className="font-condensed text-2xl">Drivers</p>
             </div>
 
             <div className="flex gap-4 items-center">

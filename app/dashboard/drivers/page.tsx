@@ -1,9 +1,9 @@
-import Navbar from "@/components/ui/user-comments/Navbar"
+import Navbar from "@/components/drivers/Navbar"
 import DriversListServer from "./_components/DriversListServer"
-import DriversListSkeleton from "@/components/ui/user-comments/DriversListSkeleton"
-import AuthWidgetSkeleton from "@/components/ui/authWidget/AuthWidgetSkeleton"
-import AuthWidgetServer from "@/components/server/AuthWidgetServer"
-import NavbarSkeleton from "@/components/ui/user-comments/NavbarSkeleton"
+import DriversListSkeleton from "@/components/drivers/DriversListSkeleton"
+import AuthWidgetSkeleton from "@/components/authWidget/AuthWidgetSkeleton"
+import AuthWidgetServer from "@/components/authWidget/server/AuthWidgetServer"
+import NavbarSkeleton from "@/components/drivers/NavbarSkeleton"
 import { Suspense } from "react"
 
 export default async function page() {

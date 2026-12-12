@@ -1,4 +1,4 @@
-import AuthWidget from "@/components/ui/authWidget/AuthWidget"
+import AuthWidget from "@/components/authWidget/AuthWidget"
 import { UserProfile } from "@/lib/types"
 import { getUser } from "@/lib/supabase/queries/auth"
 import { getProfileDeafult } from "@/lib/supabase/queries/profiles"
