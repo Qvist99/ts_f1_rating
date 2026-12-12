@@ -5,27 +5,43 @@ import FanOpinion from '@/components/ui/landingPage/FanOpinion'
 import Schedule from '@/components/ui/landingPage/Schedule'
 import DataShowcase from '@/components/ui/landingPage/DataShowcase'
 import Footer from '@/components/ui/landingPage/Footer'
-import { getRacesBySeason } from "@/lib/supabase/queries/races"
+import { getRacesBySeason, getNextRace } from "@/lib/supabase/queries/races"
 import { connection } from "next/server";
+import { getLatestRaceSeason } from "@/lib/supabase/queries/season"
+
 
 async function LandingPage() {
   await connection();
   const currYear = new Date().getFullYear()
+  const activeSeason = await getLatestRaceSeason()
+  const currentSeason = activeSeason || new Date().getFullYear()
 
-  const startOfYear = new Date(currYear, 0, 1).toISOString()
-  const endOfYear = new Date(currYear, 11, 31).toISOString()
+  const startOfYear = new Date(currentSeason, 0, 1).toISOString()
+  const endOfYear = new Date(currentSeason, 11, 31).toISOString()
+
+  const [{ data: races, error: racesError }, { data: nextRace, error: nextRaceError }] = await Promise.all([
+    getRacesBySeason(startOfYear, endOfYear),
+    getNextRace()
+  ])
+
+  //Dont need to do anything with these errors beyond logging them
+  if (racesError) {
+    console.error("Error fetching races:", racesError);
+  }
+  if (nextRaceError) {
+    console.error("Error fetching next race:", nextRaceError);
+  }
 
 
-  const { data: races } = await getRacesBySeason(startOfYear, endOfYear);
 
   return (
     <main
       className="h-dvh overflow-y-scroll scroll-smooth"
     >
       <Navbar />
-      <Hero races={races} />
+      <Hero nextRace={nextRace} />
       <FanOpinion races={races} />
-      <Schedule races={races} />
+      <Schedule races={races} season={currentSeason} />
       <DataShowcase />
       <Footer currYear={currYear} />
     </main>

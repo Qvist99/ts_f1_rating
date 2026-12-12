@@ -7,6 +7,7 @@ import SectionLabel from "./SectionLabel"
 
 interface ScheduleProps {
     races: Races[] | null
+    season: number
 }
 
 type RaceStatus = 'live' | 'rating' | 'upcoming' | 'done'
@@ -20,7 +21,7 @@ const STATUS_LABEL: Record<RaceStatus, string> = {
 
 
 
-export default function Schedule({ races }: ScheduleProps) {
+export default function Schedule({ races, season }: ScheduleProps) {
     if (!races) return null
 
     const now = new Date()
@@ -42,7 +43,7 @@ export default function Schedule({ races }: ScheduleProps) {
 
     return (
         <section id="schedule" className="py-16 border-t px-gutter-landing">
-            <SectionLabel>2026 Calendar</SectionLabel>
+            <SectionLabel>{season} Calendar</SectionLabel>
             <h2 className="font-condensed font-extrabold text-[clamp(1.6rem,2.5vw,2.4rem)] uppercase tracking-[-0.01em] leading-none">
                 Race schedule
             </h2>

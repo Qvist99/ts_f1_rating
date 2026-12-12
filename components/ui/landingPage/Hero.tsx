@@ -1,47 +1,38 @@
 import { Races } from "@/lib/types"
-import { getCurrOrNextRace } from "@/lib/races/getCurrOrNextRace"
-
 import { TrackOutline } from '@/components/ui/landingPage/TrackOutline'
 import { getTrack } from "@/lib/tracks"
 
 interface HeroProps {
-    races: Races[] | null
-
+    nextRace: Races | null
 };
 
+// Hard coded fallbacks will always be next seasons opener to cover the small gap of missing data.
+export default function Hero({ nextRace }: HeroProps) {
+    const circuitKey = nextRace?.circuit_key
 
-export default function Hero({ races }: HeroProps) {
-    const currOrNextRace = getCurrOrNextRace(races)
-
-    const d = getTrack(63);
+    const d = getTrack(circuitKey || 63);
     //madring missing 153
 
-    const round = currOrNextRace?.round || "1"
-    const raceLocation = currOrNextRace?.race_location || "Sakhir"
-    const raceNameWithoutGrandPrix = currOrNextRace?.race_name?.replace(" Grand Prix", "") || "Bahrain" // split out the grand prix part
+    const round = nextRace?.round || "1"
+    const raceLocation = nextRace?.race_location || "Sakhir"
+    const raceNameWithoutGrandPrix = nextRace?.race_name?.replace(" Grand Prix", "") || "Bahrain" // split out the grand prix part
 
 
 
     const now = new Date()
 
-    const raceStart = new Date(currOrNextRace?.date_start || "2027-03-12")
-    const raceEnd = new Date(currOrNextRace?.date_end || "2027-03-14")
+    const raceStart = new Date(nextRace?.date_start || "2027-03-12")
+    const raceEnd = new Date(nextRace?.date_end || "2027-03-14")
 
-    const isRaceWeekendLive = currOrNextRace && raceStart <= now && raceEnd >= now
+    const isRaceWeekendLive = nextRace && raceStart <= now && raceEnd >= now
 
     // Rating period: race end + 2 days
-    const isRatingPeriodActive = currOrNextRace && raceStart <= now && raceEnd.getTime() + 2 * 24 * 60 * 60 * 1000 >= now.getTime()
+    const isRatingPeriodActive = nextRace && raceStart <= now && raceEnd.getTime() + 2 * 24 * 60 * 60 * 1000 >= now.getTime()
 
 
     const raceDate = `${raceStart?.toLocaleString('default', { month: 'short' })} ${raceStart?.getDate()}${raceEnd ? ` - ${raceEnd?.toLocaleString('default', { month: 'short' })} ${raceEnd?.getDate()}` : ""}`
 
-    const isUpcomingRace = currOrNextRace && raceStart > now
-
-
-    /*added later 
-    const circuitKey = currOrNextRace?.circuit_key || "bahrain"
-    */
-
+    const isUpcomingRace = nextRace && raceStart > now
 
     return (
         <section id="hero" className="px-gutter-landing">
