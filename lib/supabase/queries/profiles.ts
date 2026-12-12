@@ -17,7 +17,6 @@ export async function getProfileDeafult(user: User) {
         return {
             id: user.id,
             display_name: user.email || "Unknown User",
-            email: user.email || null,
             deletion_requested_at: null,
             updated_at: new Date().toISOString(),
         };

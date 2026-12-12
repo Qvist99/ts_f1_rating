@@ -67,13 +67,6 @@ export default function AccountSettingsSection({ profile }: { profile: UserProfi
                         </div>
                     </div>
                 </form>
-
-                {/* Email row — read-only */}
-                <div className="flex items-center justify-between px-4 py-3.5">
-                    <span className="text-[13px] text-white/45">Email</span>
-                    <span className="text-[13px] text-white/85 font-medium">{profile.email}</span>
-                </div>
-
             </div>
         </div>
     )
