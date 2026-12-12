@@ -2,8 +2,8 @@
 import { useRatingStore } from "@/components/providers/RatingsProvider"
 import { DriverWithRatingsAndComments, RaceWithRatings } from "@/lib/types"
 import { useEffect, useState } from "react"
-import DriverGridCard from "./DriverGridCard"
-import DriverGridFooter from "./DriverGridFooter"
+import DriverGridCard from "@/components/rate/DriverGridCard"
+import DriverGridFooter from "@/components/rate/DriverGridFooter"
 
 interface DriverGridProps {
     drivers: DriverWithRatingsAndComments[]

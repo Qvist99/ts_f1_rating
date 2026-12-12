@@ -1,6 +1,6 @@
 "use client"
 import { DriverWithRatingsAndComments, RaceWithRatings } from "@/lib/types"
-import { RatingButtons } from "@/components/ui/rate/RatingButtons"
+import { RatingButtons } from "@/components/rate/RatingButtons"
 import { useRating } from "@/lib/hooks/useRating"
 import { useDriverComments, type OutlineState } from "@/lib/hooks/useDriverComments"
 import { saveDriverComment } from "@/lib/supabase/actions/driverComments"

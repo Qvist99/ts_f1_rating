@@ -1,8 +1,8 @@
 "use client"
 import { useRatingStore } from "@/components/providers/RatingsProvider"
-import Spinner from "../Spinner"
+import { Spinner } from "@/components/Spinner"
 
-export default function SavingState() {
+export function SavingState() {
 
     const pendingCount = useRatingStore((state) => state.pendingCount)
 

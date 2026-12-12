@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { RaceWithRatings } from "@/lib/types"
-import SavingState from "./SavingState"
+import { SavingState } from "@/components/rate/SavingState"
 import { ChevronLeft } from "lucide-react"
 
 

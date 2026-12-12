@@ -2,7 +2,7 @@
 import { RaceWithRatings } from "@/lib/types"
 
 import { useRating } from "@/lib/hooks/useRating"
-import { RatingButtons } from "./RatingButtons"
+import { RatingButtons } from "@/components/rate/RatingButtons"
 import { upsertRaceRating } from "@/lib/supabase/actions/raceRatings"
 
 
