@@ -5,7 +5,7 @@ import { ArrowUp, ArrowDown, Star, ChevronDown, ChevronUp } from "lucide-react";
 import { Comment, DriverWithStats } from "@/lib/types";
 import { UserProfile } from "@/lib/types";
 import CommentColumnsSkeleton from "./CommentColumnsSkeleton"
-import { DriverInitials } from "@/components/ui/DriverInitials"
+import { DriverInitials } from "@/components/DriverInitials"
 
 interface DriverCardProps {
     driver: DriverWithStats;

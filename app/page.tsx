@@ -1,10 +1,10 @@
 import { Suspense } from 'react'
-import Navbar from '@/components/ui/landingPage/Navbar'
-import Hero from '@/components/ui/landingPage/Hero'
-import FanOpinion from '@/components/ui/landingPage/FanOpinion'
-import Schedule from '@/components/ui/landingPage/Schedule'
-import DataShowcase from '@/components/ui/landingPage/DataShowcase'
-import Footer from '@/components/ui/landingPage/Footer'
+import { Navbar } from '@/components/landingPage/Navbar'
+import { Hero } from '@/components/landingPage/Hero'
+import { FanOpinion } from '@/components/landingPage/FanOpinion'
+import { Schedule } from '@/components/landingPage/Schedule'
+import { DataShowcase } from '@/components/landingPage/DataShowcase'
+import { Footer } from '@/components/landingPage/Footer'
 import { getRacesBySeason, getNextRace } from "@/lib/supabase/queries/races"
 import { connection } from "next/server";
 import { getLatestRaceSeason } from "@/lib/supabase/queries/season"

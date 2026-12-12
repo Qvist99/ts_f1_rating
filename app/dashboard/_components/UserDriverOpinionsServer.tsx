@@ -1,4 +1,4 @@
-import UsersDriverOpinions from '@/components/ui/dashboard/driversOverview/UsersDriverOpinions'
+import { UsersDriverOpinions } from '@/components/dashboard/driversOverview/UsersDriverOpinions'
 import { getDriversWithComments, getDriversWithStatsByIds } from "@/lib/supabase/queries/drivers"
 import { getRaceSummary } from "@/lib/supabase/queries/races";
 import { getCurrentSeason } from "@/lib/supabase/queries/season";
