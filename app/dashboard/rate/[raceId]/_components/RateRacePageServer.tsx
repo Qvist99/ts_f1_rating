@@ -3,7 +3,7 @@ import Header from "@/components/ui/rate/Header"
 import DriverGrid from "@/components/ui/rate/DriverGrid"
 import { redirect } from "next/navigation"
 import { getRaceWithRatings } from "@/lib/supabase/queries/races"
-import { getDriversWithRatingsForRace } from "@/lib/supabase/queries/drivers"
+import { getDriversWithRatingsAndCommentsForRace } from "@/lib/supabase/queries/drivers"
 import { getUser } from "@/lib/supabase/queries/auth"
 import { getCurrentSeason } from "@/lib/supabase/queries/season"
 
@@ -25,7 +25,7 @@ export default async function RateRacePageServer({ params }: RateRacePageServerP
 
     const [{ data: raceData, error: raceError }, { data: driversData, error: driversError }] = await Promise.all([
         getRaceWithRatings(raceId, user.id),
-        getDriversWithRatingsForRace(raceId, user.id, season)
+        getDriversWithRatingsAndCommentsForRace(raceId, user.id, season)
     ])
 
     if (raceError || driversError) {

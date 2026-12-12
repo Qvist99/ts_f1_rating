@@ -1,12 +1,12 @@
 "use client"
 import { useRatingStore } from "@/components/providers/RatingsProvider"
-import { DriverWithRatings, RaceWithRatings } from "@/lib/types"
+import { DriverWithRatingsAndComments, RaceWithRatings } from "@/lib/types"
 import { useEffect, useState } from "react"
 import DriverGridCard from "./DriverGridCard"
 import DriverGridFooter from "./DriverGridFooter"
 
 interface DriverGridProps {
-    drivers: DriverWithRatings[]
+    drivers: DriverWithRatingsAndComments[]
     race: RaceWithRatings
 }
 
@@ -85,7 +85,3 @@ function DriverGridHeader({ search, onSearch }: { search: string, onSearch: (val
         </div>
     )
 }
-
-
-
-

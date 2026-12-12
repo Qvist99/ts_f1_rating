@@ -1,7 +1,6 @@
 "use client"
 import { useState, useEffect, useRef, useCallback } from "react"
 import { createClient } from "@/lib/supabase/client";
-import CommentsModal from "./CommentsModal"
 import { ArrowUp, ArrowDown, Star, ChevronDown, ChevronUp } from "lucide-react";
 import { Comment, DriverWithStats } from "@/lib/types";
 import { UserProfile } from "@/lib/types";
@@ -174,13 +173,6 @@ export default function DriverCard({ driver, isExpanded, onToggle, user }: Drive
                 </div>
             )}
 
-            {/* {modalOpen && <CommentsModal driver={driver} onClose={() => setModalOpen(false)} myPositive={myPosComments} myNegative={myNegComments} onSave={(updated) => {
-                setMyComments(updated)
-                setModalOpen(false)
-            }}
-
-            />} */}
-
         </div>
     )
 }
@@ -193,11 +185,6 @@ function CommentColumn({ type, comments, count }: {
 }) {
     const isPos = type === "positive"
 
-    /* 
-    const year = new Date(comment.updated_at).getFullYear();
-    const raceNameWithShortGp = comment.races?.race_name.replace("Grand Prix", "GP").trim();
-    const user = comment.profiles?.display_name;
-    */
     const findCommentDetails = (comment: CommentWithRelations) => {
         const year = new Date(comment.updated_at).getFullYear();
         const raceNameWithShortGp = comment.races?.race_name.replace("Grand Prix", "GP").trim();
